@@ -385,7 +385,7 @@ img {
 
 .concert {
     background-color: var(--main-evergreen-half);
-    /* background-image: url('/assets/awake/TLP_Christmas_Banner.PNG');
+    /* background-image: url('/assets/archive/awake/TLP_Christmas_Banner.png');
     background-size: contain; */
     position: relative;
     z-index: 1000;
@@ -602,7 +602,7 @@ img {
 .mission {
     /* background-color: #55776c; */
     background-color: var(--main-evergreen);
-    /* background-image: url('/assets/TLP-Group-Crop.jpg'); */
+    /* background-image: url('/assets/archive/TLP-Group-Crop.jpg'); */
     background-size: contain;
     background-position: center;
     top: 30px;

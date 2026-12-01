@@ -1,4 +1,17 @@
+# Local notes / scratch
 *.txt
 plans.txt
-cli/
-cdn-upload.sh
+
+# Upload tooling + staging images (local only)
+tools/cli/
+tools/cdn-upload.sh
+
+# Dependencies — site loads libraries from CDNs at runtime
+node_modules/
+pico-main/
+
+# Archived/unused assets kept locally, not deployed
+assets/archive/
+
+# macOS
+.DS_Store

@@ -48,7 +48,12 @@ emblaApi.on('destroy', removePrevNextBtnsClickHandlers)
 // Autoplay onClick event to pause/play background video (click anywhere on landing)
 var bgv = document.getElementById("IWLME");
 var landing = document.getElementById("landing");
+var crest = document.getElementById("crest");
 
+window.addEventListener('load', () => {
+  crest.classList.add('attention');
+  document.getElementById("about-group-picture").classList.add('fadeslideU');
+})
 bgv.pause();
 bgv.style.filter = "blur(5px) brightness(0.4)";
 bgv.style.transition = "all 1s ease-in-out";

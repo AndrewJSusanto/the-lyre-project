@@ -1,14 +1,31 @@
-/* OUR SINGERS — content comes from src/data/members.js, behaviour from src/js/singers.js.
-   Desktop/tablet (> 450px): roster of face bubbles + spotlight.
-   Phone (<= 450px): Embla carousel with arrows, counter and dots (base carousel styles live in styles.css). */
+/* Our Singers (src/js/singers.js)
+   Desktop/tablet: face bubbles + spotlight. Phone (<= 450px): Embla carousel. */
 
-/* ============================== desktop / tablet ============================== */
+.singers {
+    background-color: var(--neutral-lily-half);
+}
+#singers-heading {
+    font-weight: 400;
+    letter-spacing: 0.2rem;
+    color: var(--main-finest);
+    margin-top: 15%;
+}
+#singers-stamp-wrapper {
+    opacity: 0.1;
+    position: fixed;
+    left: 0%;
+    max-width: 35%;
+    overflow: hidden;
+}
+
+
+/* roster (desktop/tablet) =============================================== */
 
 .singers .embla { display: none; }
 
 .singers-roster {
     position: relative;
-    z-index: 1; /* above the stamp watermark */
+    z-index: 1; /* above the watermark */
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
@@ -17,15 +34,22 @@
     margin: clamp(16px, 4vh, 48px) auto 0;
 }
 
-/* bubbles ---------------------------------------------------------------- */
-
 .roster__faces {
-    display: grid;
-    grid-template-columns: repeat(var(--roster-cols, 3), auto); /* column count set by singers.js */
-    justify-content: center;
-    gap: clamp(14px, 2vw, 28px) clamp(16px, 2.4vw, 36px);
+    --bubble: clamp(56px, 5.6vw, 88px);
+    --face-gap: clamp(14px, 2vw, 30px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(4px, 0.8vw, 10px);
 }
-
+.roster__row {
+    display: flex;
+    justify-content: center;
+    gap: var(--face-gap);
+}
+/* equal-length rows (see waffleRows in singers.js): nudge alternate rows so they interlock */
+.roster__faces--staggered .roster__row:nth-child(odd)  { transform: translateX(calc((var(--bubble) + var(--face-gap)) / -4)); }
+.roster__faces--staggered .roster__row:nth-child(even) { transform: translateX(calc((var(--bubble) + var(--face-gap)) / 4)); }
 .roster__face {
     all: unset;
     cursor: pointer;
@@ -34,11 +58,12 @@
     align-items: center;
     gap: 8px;
     -webkit-tap-highlight-color: transparent;
+    width: var(--bubble);
 }
 .roster__face img {
     display: block;
-    width: clamp(68px, 7.2vw, 112px);   /* overrides the global img width in styles.css */
-    height: clamp(68px, 7.2vw, 112px);
+    width: var(--bubble);
+    height: var(--bubble);
     max-width: none;
     border-radius: 50%;
     object-fit: cover;
@@ -51,15 +76,13 @@
 .roster__face-name {
     font-size: clamp(12px, 0.95vw, 15px);
     line-height: 1.2;
+    white-space: nowrap;
     transition: font-weight 0.2s ease;
 }
-
 .roster__face:hover img { transform: translateY(-3px); }
 .roster__face[aria-pressed="true"] img { outline-color: var(--main-finest); }
 .roster__face[aria-pressed="true"] .roster__face-name { font-weight: 600; }
 .roster__face:focus-visible img { outline-color: var(--main-evergreen); }
-
-/* spotlight -------------------------------------------------------------- */
 
 .roster__spotlight {
     display: grid;
@@ -73,7 +96,6 @@
     from { opacity: 0; transform: translateY(6px); }
     to   { opacity: 1; transform: none; }
 }
-
 .roster__photo {
     display: block;
     width: 100%;
@@ -102,23 +124,21 @@
 }
 .roster__bio a { color: inherit; }
 
-/* tablet / narrow desktop: roster on top, spotlight underneath --------------- */
+/* logo shown until a singer's headshot is added */
+img.is-placeholder {
+    object-fit: contain;
+    padding: 12%;
+    background-color: var(--neutral-lily);
+}
 
+/* tablet: roster above spotlight */
 @media (min-width: 451px) and (max-width: 900px) {
     .singers-roster {
         grid-template-columns: 1fr;
         gap: clamp(24px, 4vh, 40px);
         width: min(640px, 90vw);
     }
-    .roster__faces {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    .roster__face img {
-        width: clamp(60px, 9vw, 84px);
-        height: clamp(60px, 9vw, 84px);
-    }
+    .roster__faces { --bubble: clamp(52px, 8vw, 72px); }
     .roster__face-name { font-size: 13px; }
     .roster__spotlight { grid-template-columns: clamp(120px, 22vw, 180px) minmax(0, 1fr); }
     .roster__name { font-size: 24px; }
@@ -126,23 +146,171 @@
     .roster__bio  { font-size: 15px; }
 }
 
-/* ============================== phone ============================== */
+
+/* carousel (phone) ====================================================== */
+
+.embla {
+    max-width: 80vw;
+    min-width: 0;
+    max-height: 80vh;
+    min-height: 0;
+    margin: auto;
+    --slide-spacing: 1rem;
+    --slide-size: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.embla__viewport {
+    overflow: hidden;
+}
+.embla__container {
+    display: flex;
+    height: auto;
+    max-height: inherit;
+    max-width: inherit;
+    touch-action: pan-y pinch-zoom;
+    margin-left: calc(var(--slide-spacing) * -1);
+}
+.embla__slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10vw;
+    overflow: hidden;
+    transform: translate3d(0, 0, 0);
+    flex: 0 0 var(--slide-size);
+    min-width: 0;
+    box-sizing: border-box;
+    padding-left: var(--slide-spacing);
+}
+.embla__slide img {
+    display: block;
+    border-radius: 999px;
+    max-width: 20vw;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+.embla__slide .slide-text {
+    max-width: 40%;
+    padding: 10px;
+}
+
+.desc {
+    color: white;
+    text-align: left;
+}
+.desc-name { font-size: 1.2rem; }
+.desc-part {
+    font-size: 1.1rem;
+    margin-bottom: 10%;
+}
+.desc-desc { font-size: 0.6rem; }
+
+.embla__controls {
+    width: 90%;
+    gap: 1.2rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    margin-inline: auto;
+}
+.embla__buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+.embla__button {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    touch-action: manipulation;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    width: 2rem;
+    height: 2rem;
+    z-index: 1;
+    border-radius: 50%;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.embla__button:hover {
+    animation: pulse 1.5s infinite;
+}
+ion-icon {
+    font-size: 1.75rem;
+    color: var(--main-finest);
+}
 
 @media (max-width: 450px) {
-    .singers-roster { display: none; }
-    .singers .embla {
-        display: block;
-        /* size to the slides instead of a full screen, so the card can centre heading + carousel */
-        height: auto;
-        max-height: none;
-        margin: 0 auto; /* auto top/bottom margins would push it away from the heading */
-    }
-
     #singers-heading {
-        font-size: clamp(14px, 4.4vw, 20px); /* ~17px on a typical phone (was ~8px) */
+        font-size: clamp(14px, 4.4vw, 20px);
         letter-spacing: 0.25em;
         margin: 0 0 clamp(12px, 2.5vh, 24px);
     }
+    #singers-stamp-wrapper {
+        top: 5%;
+        max-width: 80%;
+        height: auto;
+    }
+    #singers-stamp {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .singers-roster { display: none; }
+    .embla {
+        width: 100vw;
+    }
+    .singers .embla {
+        display: block;
+        height: auto;
+        max-height: none;
+        margin: 0 auto;
+    }
+    .embla__viewport {
+        width: 100%;
+        height: 100%;
+    }
+    .embla__slide {
+        flex-direction: column;
+        text-align: center;
+        gap: 5vw;
+    }
+    .embla__slide img {
+        max-width: 45vw;
+    }
+    .embla__slide .slide-text {
+        max-width: 100%;
+        border-radius: 25%;
+    }
+    .slide-text > * {
+        text-align: center;
+        align-items: center;
+        padding: 5px;
+        margin: 0 auto;
+    }
+    .slide-text .desc-name {
+        width: fit-content;
+        align-items: center;
+        margin: 0 auto;
+        font-size: 2.75rem;
+        padding: 1rem;
+        border: 1px solid var(--main-evergreen);
+        background-color: var(--neutral-lily);
+        border-radius: 999px;
+    }
+    .slide-text .desc-part { font-size: 2.75rem; }
+    .slide-text .desc-desc { font-size: 1rem; }
 
     .embla__controls {
         display: flex;
@@ -152,15 +320,12 @@
         margin-top: 8px;
     }
     .embla__buttons {
-        display: grid;
         grid-template-columns: 1fr auto 1fr;
-        align-items: center;
         gap: 24px;
         width: 70%;
     }
     .embla__button--prev { justify-self: start; }
     .embla__button--next { justify-self: end; }
-
     .embla__counter {
         min-width: 48px;
         text-align: center;
@@ -168,7 +333,6 @@
         letter-spacing: 0.15em;
         color: var(--main-lyrica);
     }
-
     .embla__dots {
         display: flex;
         flex-wrap: wrap;

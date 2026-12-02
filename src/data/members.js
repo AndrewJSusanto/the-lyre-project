@@ -1,32 +1,9 @@
 /*
- * MEMBERS — the singers shown in the "Our Singers" card.
+ * Singers for the "Our Singers" card. First entry is featured by default.
+ * Desktop bubbles: `pinned` first, then alphabetical.
  *
- * To add a singer:    copy one { ... } block, paste it where they should appear, and edit it.
- * To remove a singer: delete their block (or set `active: false` to hide them temporarily).
- * To reorder:         move blocks up or down.
- *
- * Ordering
- *   - The FIRST singer in this list is the one featured when the page loads (desktop),
- *     and the first slide of the phone carousel.
- *   - Phone carousel: shows singers in exactly this order.
- *   - Desktop bubbles: singers with `pinned: true` come first (top-left), then everyone else
- *     grouped automatically Soprano → Alto → Tenor → Bass, keeping this list's order within each group.
- *
- * Fields
- *   id          short unique name, no spaces (used for the page anchor, e.g. #chris)
- *   name        full display name
- *   part        voice part as it should appear, e.g. "Soprano", "Bass/Baritone"
- *   section     (optional) which group the desktop bubbles put them in: "soprano", "alto",
- *               "tenor" or "bass". Only needed if the automatic guess from `part` is wrong
- *               (e.g. "Baritone" is grouped with basses by default).
- *   photo       file name inside /assets/headshots/ — export new headshots as JPG at 700 × 1050
- *               (portrait 2:3), around 100–200 KB. Full-size camera files make the page slow.
- *               Mac shortcut: sips -Z 1050 -s formatOptions 82 original.jpg --out assets/headshots/Name.jpg
- *   bio         short paragraph. Plain text, or HTML if you need a link:
- *               '... a <a href="https://..." target="_blank">link</a> ...'
- *   pinned      (optional) true = always first in the desktop bubbles (e.g. the Artistic Director)
- *   brightness  (optional) lighten a darker photo, e.g. 1.25. Leave out for normal.
- *   active      (optional) set to false to hide without deleting
+ * id, name, part, photo (in /assets/headshots/, ~700×1050 JPG), bio (HTML allowed)
+ * optional: label (bubble name, default first name), pinned, brightness (e.g. 1.25), active: false
  */
 
 export const members = [
@@ -72,18 +49,20 @@ export const members = [
     bio: "As TLP’s second tenor, Gabriel likes cooking, chess, and playing guitar. In his downtime from his day job in accounting, he enjoys directing St. Anthony’s 5PM choir and trying new recipes from all over the world to serve at rehearsals.",
   },
   {
-    id: "jason",
-    name: "Jason Lau",
-    part: "Baritone",
-    photo: "Jason.jpg",
-    bio: "Jason has been singing since he was five years old, and his range has only expanded since then— now he is a bass of TLP! He is trilingual, loves chocolate, and plays games like League, Genshin Impact, and Honkai Star Rail.",
-  },
-  {
     id: "megan",
     name: "Megan Delfin",
+    label: "Megan D.",
     part: "Alto",
-    photo: "Megan.jpg",
+    photo: "MeganD.jpg",
     bio: "Megan is our lowest alto and the mastermind behind many of our Instagram reels, being a key part of our social media team. Elementary school teacher by day, and Master’s in Classical Ed student by night, she also enjoys exploring food and history around the world.",
+  },
+  {
+    id: "megan-s",
+    name: "Megan Susanto",
+    label: "Megan S.",
+    part: "Soprano",
+    photo: "MeganS.jpg",
+    bio: "",
   },
   {
     id: "michelle",
@@ -99,5 +78,33 @@ export const members = [
     photo: "Francis.jpg",
     brightness: 1.5,
     bio: "Not only is Francis a bass, but he has arranged music for TLP and edits the audio for our social media. He’s well known for his Elmo impression, aspires to be a counsellor, and recently spent a year teaching in Japan.",
+  },
+  {
+    id: "andrew",
+    name: "Andrew Susanto",
+    part: "Tenor",
+    photo: "Andrew.jpg",
+    bio: "",
+  },
+  {
+    id: "martin",
+    name: "Martin Joo",
+    part: "Bass",
+    photo: "Martin.jpg",
+    bio: "",
+  },
+  {
+    id: "benedict",
+    name: "Benedict Uy",
+    part: "Tenor",
+    photo: "Benedict.jpg",
+    bio: "",
+  },
+  {
+    id: "audrem",
+    name: "Audrem Galura",
+    part: "Soprano",
+    photo: "Audrem.jpg",
+    bio: "",
   },
 ];

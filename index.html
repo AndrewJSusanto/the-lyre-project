@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
 
-    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico?v=1">
+    <link rel="icon" href="/assets/icons/favicon.ico?v=3" sizes="32x32">
+    <link rel="icon" href="/assets/icons/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css">
     <link rel="stylesheet" href="/src/css/styles.css">
@@ -21,7 +23,6 @@
     <!-- fslightbox -->
     <link href="https://cdn.jsdelivr.net/npm/fslightbox/index.css" rel="stylesheet">
 
-    <!-- Embla (phone carousel) pinned to an exact version so updates can't break the site -->
     <script src="https://unpkg.com/embla-carousel@8.5.1/embla-carousel.umd.js"></script>
     <script src="https://unpkg.com/embla-carousel-autoplay@8.5.1/embla-carousel-autoplay.umd.js"></script>
     <title>The Lyre Project</title>
@@ -83,28 +84,28 @@
     </header>
 
     <main class="container landing" id="landing" style="flex-direction: column;">
-        <!-- No autoplay: the poster (first frame) shows until someone clicks, and only then does the
-             12 MB video start downloading. Play/pause on click is handled in src/js/index.js. -->
+        <!-- no autoplay: the video only downloads once someone clicks -->
         <video muted loop playsinline id="IWLME" preload="none" poster="/assets/video/IWLME-poster.jpg" style="width: 100vw; height: 100vh; object-fit: cover;">
             <source src="/assets/video/IWLME-loop-0.95.mp4" type="video/mp4">
         </video>
-        <div class="transparent">
+        <div class="transparent landing-crest">
             <img src="/assets/logos/emblem-text.png" id="crest" alt="The Lyre Project — Vancouver Choral Ensemble, est. 2021">
+            <!-- hangs below the crest so the crest alone is centred; the concert link is added here too -->
+            <div class="landing-extras" id="landing-extras">
+                <button type="button" id="landing-play" aria-label="Play background video">
+                    <svg class="icon-play" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 3.7v16.6a1.2 1.2 0 0 0 1.84 1.02l13.3-8.3a1.2 1.2 0 0 0 0-2.04L7.84 2.68A1.2 1.2 0 0 0 6 3.7Z" fill="currentColor"/>
+                    </svg>
+                    <svg class="icon-pause" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4.5" y="3" width="5.5" height="18" rx="1.2" fill="currentColor"/>
+                        <rect x="14" y="3" width="5.5" height="18" rx="1.2" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
         </div>
-        <!-- Play/pause hint under the crest. Clicking it bubbles up to the landing card's own
-             click handler (src/js/index.js), which toggles the video and swaps this icon. -->
-        <button type="button" id="landing-play" aria-label="Play background video">
-            <svg class="icon-play" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 3.7v16.6a1.2 1.2 0 0 0 1.84 1.02l13.3-8.3a1.2 1.2 0 0 0 0-2.04L7.84 2.68A1.2 1.2 0 0 0 6 3.7Z" fill="currentColor"/>
-            </svg>
-            <svg class="icon-pause" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="4.5" y="3" width="5.5" height="18" rx="1.2" fill="currentColor"/>
-                <rect x="14" y="3" width="5.5" height="18" rx="1.2" fill="currentColor"/>
-            </svg>
-        </button>
     </main>
 
-    <!-- Seasonal concert card: filled in from src/data/concert.js (set active: true there to show it). -->
+    <!-- filled from src/data/concert.js -->
     <main class="container concert-card" id="concert" hidden></main>
 
     <main class="container mission" id="mission">
@@ -173,13 +174,11 @@
         <div class="img-wrapper" id="singers-stamp-wrapper">
             <img id="singers-stamp" src="/assets/logos/TLP-stamplogo-evergreen.png">
         </div>
-        <!-- Singers are generated from src/data/members.js — edit that file to add/remove/update singers.
-             Desktop/tablet shows the roster below; phones show the carousel. -->
+        <!-- roster and carousel are filled from src/data/members.js -->
         <div class="singers-roster" id="singers-roster"></div>
         <div class="embla">
             <div class="embla__viewport">
                 <div class="embla__container">
-                    <!-- slides generated from src/data/members.js -->
                 </div>
                 <div class="embla__controls">
                     <div class="embla__buttons">
@@ -201,16 +200,12 @@
             <img src="/assets/logos/TLP-stamplogo-lily.png" alt="">
         </div>
 
-        <!-- Same layout as About Us: heading on the left, videos stacked on the right.
-             On phones it becomes one column (heading, then videos). To add or swap a video,
-             copy a .video-container block and change the YouTube id in the embed URL. -->
         <div class="wrapper projects-wrapper">
             <div>
                 <h1 class="ibm-serif about-us-heading">Featured Projects</h1>
-                <!-- Caption: same style as the About Us paragraph. Placeholder — replace with your own text. -->
                 <h2 class="figtree about-us">
                     A selection of recent performances and recordings from us.
-                    More of our music can be found on our YouTube channel.
+                    More to come soon™!
                 </h2>
             </div>
             <div class="projects-videos">

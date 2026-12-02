@@ -3,10 +3,9 @@ import { renderConcert } from './concert.js';
 import { initHeaderTone } from './header-tone.js';
 import { initCardSnap } from './card-snap.js';
 
-// Content cards built from src/data/
 renderConcert();
 initSingers();
-initHeaderTone(); // after renderConcert, which may add or remove the concert card
+initHeaderTone(); // after renderConcert, which may add or remove a card
 initCardSnap();
 
 
@@ -35,9 +34,7 @@ landing.addEventListener("click", function(e) {
     }
 })
 
-// (The "In Concert" landing link stops its own click from toggling the video — see concert.js.)
-
-// Play/pause icon under the crest follows the video's real state
+// play/pause icon under the crest
 var playBtn = document.getElementById("landing-play");
 function syncPlayButton() {
   var playing = !bgv.paused;
@@ -58,19 +55,15 @@ navbar.addEventListener("click", function(e) {
   navbar.classList.toggle("change");
   popout.classList.toggle("change");
   overlay.classList.toggle("change");
-  console.log(popout);
 })
 
 const gallery = document.getElementById("cloud-gallery");
 
 function populateGallery() {
   const CLOUD_NAME = "dzvswz1rz";
-  const ASSET_FOLDER = "tlp";
-  // Cloudinary resizes and picks the best format (WebP/AVIF) on the fly:
-  const THUMB = "c_fill,w_480,h_480,f_auto,q_auto"; // grid thumbnails (sharp on high-res screens)
-  const FULL = "c_limit,w_2560,f_auto,q_auto";      // lightbox view: capped at 2560px instead of the original upload
+  const THUMB = "c_fill,w_480,h_480,f_auto,q_auto";
+  const FULL = "c_limit,w_2560,f_auto,q_auto";
 
-  // already built (e.g. returning to the page with the back button) — don't add the photos twice
   if (gallery.children.length > 0) return;
 
   const galleryURLs = Array.from({length: 47}, (_, i) =>
@@ -100,7 +93,7 @@ function populateGallery() {
     gallery.appendChild(lblink);
   })
 
-  refreshFsLightbox(); // register all the photos with the lightbox once, after they're added
+  refreshFsLightbox();
 }
 
 window.addEventListener("DOMContentLoaded", populateGallery);

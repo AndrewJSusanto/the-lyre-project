@@ -1,14 +1,9 @@
-// Soft snap between cards: when scrolling stops close to the top edge of a card,
-// glide gently onto that card. Stop anywhere further away and the page stays put.
+// Soft snap: when scrolling stops near a card's top edge, glide onto it.
+const SNAP_RANGE = 0.1; // fraction of screen height
+const DURATION = 700;   // ms
+const SETTLE_MS = 150;  // fallback for browsers without `scrollend`
 
-// --- settings -------------------------------------------------------------------
-const SNAP_RANGE = 0.1;    // how close counts as "close": fraction of screen height (0.1 = 10%, ~90px on a 900px window)
-const DURATION = 700;      // glide length in ms — higher is slower and softer
-const SETTLE_MS = 150;     // older browsers only: how long scrolling must be quiet before snapping
-
-// slow start, slow finish
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-// ---------------------------------------------------------------------------------
 
 export function initCardSnap() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,7 +29,7 @@ export function initCardSnap() {
     const step = (now) => {
       if (!gliding) return;
       const t = Math.min((now - t0) / DURATION, 1);
-      // 'instant' so the site-wide `scroll-behavior: smooth` doesn't fight each frame
+      // 'instant' so `scroll-behavior: smooth` doesn't fight each frame
       window.scrollTo({ top: start + distance * ease(t), behavior: 'instant' });
       if (t < 1) frame = requestAnimationFrame(step);
       else gliding = false;
@@ -42,7 +37,6 @@ export function initCardSnap() {
     frame = requestAnimationFrame(step);
   };
 
-  // nearest card top within range of where scrolling stopped, or null
   const snapTarget = () => {
     const y = window.scrollY;
     const range = window.innerHeight * SNAP_RANGE;
@@ -57,20 +51,18 @@ export function initCardSnap() {
   };
 
   const settle = () => {
-    if (gliding) return; // our own glide also fires scroll events — ignore them
+    if (gliding) return;
     const target = snapTarget();
     if (target !== null) glideTo(target);
   };
 
-  // the visitor takes over: cancel any glide in progress
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((type) =>
     window.addEventListener(type, stopGlide, { passive: true }));
 
   if ('onscrollend' in window) {
-    // fires once scrolling (including trackpad/touch momentum) has fully finished
     window.addEventListener('scrollend', settle);
   } else {
-    // fallback (older Safari): wait for scrolling to go quiet, never while a finger is down
+    // older Safari: wait for scrolling to go quiet, never while a finger is down
     let timer;
     let touching = false;
     const queue = () => {

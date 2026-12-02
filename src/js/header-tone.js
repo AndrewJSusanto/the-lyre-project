@@ -1,13 +1,10 @@
-// Keeps the header and footer readable: while either one sits over a card marked
-// data-tone="light" (in index.html), it gets the class "on-light" and switches to dark text.
-// Every other card is treated as dark (light text). Colours live in styles.css ("HEADER / FOOTER TONE").
+// Adds .on-light to the header/footer while they're over a card with data-tone="light".
 
 export function initHeaderTone() {
   const headers = [...document.querySelectorAll('.header')];
   const footer = document.querySelector('.footer');
   const cards = () => document.querySelectorAll('body > main');
 
-  // which card is at this height on screen?
   const isLightAt = (y) => {
     for (const card of cards()) {
       const r = card.getBoundingClientRect();
@@ -16,15 +13,13 @@ export function initHeaderTone() {
     return false;
   };
 
-  // Check at the height of what's actually drawn (the menu text / hamburger / footer icons),
-  // not the middle of the header box — the text sits lower than the box's centre.
+  // probe at the visible text/icons, which sit lower than the header box's centre
   const headerMarks = [
-    ...document.querySelectorAll('header.navbar-desktop-container .ui-icon'), // desktop menu links
-    document.getElementById('navbar-mobile'),                                 // phone hamburger
+    ...document.querySelectorAll('header.navbar-desktop-container .ui-icon'),
+    document.getElementById('navbar-mobile'),
   ];
   const footerMarks = [...document.querySelectorAll('.footer .ui-icon')];
 
-  // vertical centre of the first visible element in the list (hidden ones have zero height)
   const centreOf = (els, fallback) => {
     for (const node of els) {
       const r = node?.getBoundingClientRect();

@@ -1,8 +1,24 @@
+/* =====================================================================
+   The Lyre Project — global styles
+   Card-specific files: singers.css (Our Singers), concert.css (concert card + landing link)
+   Breakpoint: phones are max-width 450px. Each section keeps its phone rules right below it.
+
+   1. Tokens          5. Header & footer
+   2. Base elements   6. Landing
+   3. Utilities       7. About
+   4. Layout          8. Featured Projects
+                      9. Gallery
+   ===================================================================== */
+
+
+/* 1. TOKENS ============================================================ */
+
 :root {
     font-weight: 400;
     font-style: normal;
     margin: auto 0;
     text-align: center;
+
     --main-evergreen: #004234;
     --main-finest: #D0A86A;
     --main-lyrica: #B07A45;
@@ -12,144 +28,23 @@
     --neutral-ledger: #231F1F;
     --neutral-lily: #F0EAE3;
 
-    /* --main-evergreen-half: color-mix(in srgb, var(--main-evergreen), transparent 30%); */
     --main-evergreen-half: #507468;
-    /* --neutral-lily-half: color-mix(in srgb, var(--neutral-lily), transparent 30%); */
     --neutral-lily-half: #EFEAE2;
-
     --neutral-brown: #4b3930;
     --neutral-brown-half: color-mix(in srgb, var(--neutral-brown), transparent 30%);
-
 }
 
-.div-mobile-only {
-    display: none;
-}
 
-/* FONT */
-.ibm-ps-heading {
-    font-family: "IBM Plex Sans", serif;
-    font-optical-sizing: auto;
-    font-weight: 325;
-    font-style: normal;
-    font-variation-settings:
-      "wdth" 100;
-  }
-
-.figtree-semibold {
-    font-family: "Figtree", serif;
-    font-optical-sizing: auto;
-    font-weight: 600;
-    font-style: normal;
-}
-.figtree-sub {
-    font-family: "Figtree", serif;
-    font-optical-sizing: auto;
-    font-weight: 300;
-    font-style: normal;
-  }
-
-.ibm-serif {
-    font-family: "IBM Plex Serif", serif;
-    font-weight: 300;
-    font-style: normal;
-  }
-
-.text-green {
-    color: var(--main-evergreen)
-}
-.text-lily {
-    color: var(--neutral-lily)
-}
-
-.text-outline {
-    color: white;
-    text-shadow:
-    -0.5px -0.5px 0 #000,
-    0.5px -0.5px 0 #000,
-    -0.5px 0.5px 0 #000,
-    0.5px 0.5px 0 #000;  
-}
-
-.contrast {
-    background: inherit;
-    background-clip: text;
-    color: transparent;
-    filter:
-        sepia(5)
-        saturate(100)
-        invert(1)
-        grayscale(1)
-        contrast(9);
-}
-
-.blending {
-    mix-blend-mode: difference;
-    backdrop-filter: grayscale(1) contrast(100);
-    background-color: black;
-}
-
-/* KEYFRAMES */
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(0,0,0,0.2);
-    }
-    70% {
-        transform: scale(1.05);
-        box-shadow: 0 0 0 10px rgba(0,0,0,0);
-    }
-    100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(0,0,0,0);
-    }
-}
-@keyframes nudge {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-}
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-@keyframes fadeslideR {
-    from {
-        opacity: 0;
-        transform: translateX(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0px);
-    }
-}
-@keyframes fadeslideU {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0px);
-    }
-}
-
-/* BASE */
+/* 2. BASE ELEMENTS ===================================================== */
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth; /* card snapping: src/js/card-snap.js */
     font-size: 2vw;
     font-family: "Figtree", serif;
-    /* Snapping between cards is handled by src/js/card-snap.js (adjustable range and speed). */
 }
 body {
     background-color: var(--neutral-lily);
 }
-
 h1 {
     font-family: inherit;
     font-size: 1rem;
@@ -161,62 +56,130 @@ h2 {
 p {
     color: var(--neutral-lily);
 }
-.ui-icon {
-    color: var(--chrome-fg, white); /* header/footer flip this on light cards — see HEADER / FOOTER TONE */
-    font-size: 0.65rem;
-}
-.ui-icon:hover:not(.concertlink) {
-    /* text-shadow:
-    -0.5px -0.5px 0 #000,
-    0.5px -0.5px 0 #000,
-    -0.5px 0.5px 0 #000,
-    0.5px 0.5px 0 #000;   */
-    color: var(--accent-maris);
-    font-weight: 550;
-    text-shadow:
-    -0.5px -0.5px 0 #fff,
-    0.5px -0.5px 0 #fff,
-    -0.5px 0.5px 0 #fff,
-    0.5px 0.5px 0 #fff,
-    -2px -5px 0px var(--main-lyrica);
-    transition: 0.2s ease 0s;
-}
-/* Header links: same feel as the singer-name bolding on the Singers card.
-   Hover on:  wait 0.05s, then ease in over 0.2s. (The singers' wait is HOVER_DELAY in src/js/singers.js.)
-   Hover off: no wait, ease out over 0.15s. */
-.header .ui-icon {
-    transition: color 0.15s ease, font-weight 0.15s ease, text-shadow 0.15s ease;
-}
-.header .ui-icon:hover:not(.concertlink) {
-    transition: color 0.2s ease 0.05s, font-weight 0.2s ease 0.05s, text-shadow 0.2s ease 0.05s;
+img {
+    pointer-events: none;
+    max-width: 100%;
+    height: auto;
+    width: 50vw;
 }
 li span {
     position: relative;
     left: -10px;
 }
+svg:hover {
+    -webkit-filter: invert(100%);
+    filter: invert(100%);
+}
 
-/* CARD */
+/* nav/footer links */
+.ui-icon {
+    color: var(--chrome-fg, white);
+    font-size: 0.65rem;
+}
+.ui-icon:hover:not(.concertlink) {
+    color: var(--accent-maris);
+    text-shadow:
+        -0.5px -0.5px 0 var(--chrome-outline, #000),
+        0.5px -0.5px 0 var(--chrome-outline, #000),
+        -0.5px 0.5px 0 var(--chrome-outline, #000),
+        0.5px 0.5px 0 var(--chrome-outline, #000),
+        -2px -5px 0px var(--main-lyrica);
+    transition: 0.2s ease 0s;
+}
 
-article {
-    box-shadow: none !important;
-    font-size: 0.7rem;
-    max-height: 100%;
-    min-height: 100%;
-    max-width: 100%;
-    min-width: 100%;
-    margin: 0 auto;
+@media (max-width: 450px) {
+    body {
+        font-size: calc(0.9vw + 0.4rem);
+    }
+    a {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* 3. UTILITIES ========================================================= */
+
+/* fonts */
+.ibm-ps-heading {
+    font-family: "IBM Plex Sans", serif;
+    font-optical-sizing: auto;
+    font-weight: 325;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+.figtree-semibold {
+    font-family: "Figtree", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+}
+.figtree-sub {
+    font-family: "Figtree", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+.ibm-serif {
+    font-family: "IBM Plex Serif", serif;
+    font-weight: 300;
+    font-style: normal;
+}
+.text-green { color: var(--main-evergreen); }
+.text-lily  { color: var(--neutral-lily); }
+
+/* boxes */
+.border      { border: 1px solid white; }
+.transparent { background-color: transparent; }
+.shadow {
+    backdrop-filter: blur(5px);
+    box-shadow: -8px 0 5px rgba(0, 0, 0, 0.3), 8px 0 5px rgba(0, 0, 0, 0.3);
+}
+.img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 87.5vh;
+}
+.video-container {
     overflow: hidden;
-    flex: 1 1 auto;
+    aspect-ratio: 16 / 9;
+}
+.video-container iframe {
+    width: 100%;
+    height: 100%;
 }
 
-.border {
-    border: 1px solid white;
+/* phone-only elements */
+.div-mobile-only {
+    display: none;
 }
-.transparent {
-    background-color: transparent;
+@media (max-width: 450px) {
+    .div-mobile-only {
+        visibility: visible;
+        display: block;
+    }
 }
 
-/* CONTAINER */
+/* animations */
+@keyframes pulse {
+    0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(0,0,0,0.2); }
+    70%  { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(0,0,0,0); }
+    100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes fadeslideU {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0px); }
+}
+.attention  { animation: fadeIn 1.5s ease-in; }
+.fadeslideU { animation: fadeslideU 1s ease-in; }
+
+
+/* 4. LAYOUT ============================================================ */
+
+/* every card is a full-screen .container */
 .container {
     min-height: 100vh;
     max-height: 100vh;
@@ -231,7 +194,15 @@ article {
     backdrop-filter: blur(0px);
 }
 
-/* HEADER, FOOTER */
+@media (max-width: 450px) {
+    .container {
+        width: 100%;
+        padding: 10px;
+    }
+}
+
+
+/* 5. HEADER & FOOTER =================================================== */
 
 .header {
     position: fixed;
@@ -241,9 +212,7 @@ article {
     width: 100%;
     padding: 20px 2vw;
     z-index: 900;
-
 }
-
 .footer {
     position: fixed;
     bottom: 0;
@@ -254,25 +223,29 @@ article {
     z-index: 900;
 }
 
-/* HEADER / FOOTER TONE
-   src/js/header-tone.js adds .on-light to the header/footer while they sit over a card marked
-   data-tone="light" in index.html (currently: Singers). Light text otherwise. */
+/* tone: .on-light is toggled by src/js/header-tone.js */
 .header, .footer {
     --chrome-fg: white;
     --chrome-stamp: var(--neutral-lily);
+    --chrome-outline: #000; /* hover outline */
 }
 .header.on-light, .footer.on-light {
     --chrome-fg: var(--main-evergreen);
     --chrome-stamp: var(--main-evergreen);
+    --chrome-outline: #fff;
 }
-#navbar-mobile-pop-up {
-    --chrome-fg: white; /* the open phone menu sits on a dark overlay */
+#navbar-mobile-pop-up { /* open menu sits on a dark overlay */
+    --chrome-fg: white;
+    --chrome-outline: #000;
 }
-.footer .ui-icon {
-    transition: color 0.3s ease;
+
+/* header links: keep the tone colour on hover; short delay on hover-in, none on hover-out */
+.header .ui-icon {
+    transition: color 0.15s ease, text-shadow 0.15s ease;
 }
-.footer.on-light svg:hover {
-    filter: none; /* the global invert-on-hover would turn evergreen icons pink */
+.header .ui-icon:hover:not(.concertlink) {
+    color: var(--chrome-fg);
+    transition: color 0.2s ease 0.05s, text-shadow 0.2s ease 0.05s;
 }
 .header-stamp {
     display: block;
@@ -284,704 +257,54 @@ article {
     transition: background-color 0.3s ease;
 }
 
-/* FOOTER ELEMENTS, SM ICONS */
-.small-button {
-    height: 50px;
-    width: 100px;
-    font-size: 12px;
-    box-shadow: rgba(27, 31, 35, 0.04) 0px 1px 0px 0px, rgba(255, 255, 255, 0.25) 0px 1px 0px 0px inset;
-    transition: 0.2s cubic-bezier(0.3, 0, 0.5, 1);
-    transition-property: color, background-color, border-color;
+.footer .ui-icon {
+    transition: color 0.3s ease;
 }
-.small-button:hover {
-    background-color: white;
-    color: black;
+.footer.on-light svg:hover {
+    filter: none; /* the svg:hover invert would turn evergreen pink */
 }
-
-
-img {
-    pointer-events: none;
-    max-width: 100%;
-    height: auto;
-    /* width: auto\9; */
-    width: 50vw;
-}
-.shadow {
-    backdrop-filter: blur(5px);
-    box-shadow: -8px 0 5px rgba(0, 0, 0, 0.3), 8px 0 5px rgba(0, 0, 0, 0.3);
-}
-.shadow:after {
-    background: linear-gradient(to bottom, #ccc, transparent);
-}
-.desc {
-    color: white;
-}
-.video-container {
-    overflow: hidden; /* Hide any overflow from the embedded content */
-    aspect-ratio: 16 / 9;
-}
-.post-container {
-    position: relative;
-    width: 100%;
-    padding-bottom: 125%; /* This ensures the 4:5 aspect ratio */
-    height: 0;
-    overflow: hidden;
-    margin: 0 auto;
-}
-.post-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-.video-container iframe {
-    width: 100%;
-    height: 100%;
-}
-.instagram-media {
-    width: 100%;
-    height: 100%;
-}
-
-/* CARD SPECIFIC */
-.landing {
-    background-color: black;
-    /* clicking toggles the video, so don't let double-clicks select/highlight the crest */
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.attention {
-    animation: fadeIn 1.5s ease-in;
-}
-
-/* Landing crest (logo) — phones get a larger size in the max-width: 450px block below */
-#crest {
-    width: 55%;
-    height: 55%;
-}
-
-/* Play/pause hint under the landing crest — same size as the footer icons */
-#landing-play {
-    all: unset; /* drop Pico's full-width button styling */
-    display: inline-flex;
-    margin-top: 1.25rem;
-    padding: 6px;
-    border-radius: 50%;
-    color: white;
-    opacity: 0.6;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-    animation: fadeIn 1.5s ease-in;
-}
-#landing-play svg {
-    /* 24px on desktop (same as the footer icons), shrinking with the screen down to 16px on phones */
-    width: clamp(16px, 1.7vw, 24px);
-    height: auto;
-}
-#landing-play:hover,
-#landing-play:focus-visible {
-    opacity: 1;
-}
-#landing-play:focus-visible {
-    outline: 1px solid currentColor;
-}
-#landing-play svg:hover {
-    filter: none; /* the global invert-on-hover would turn it black */
-}
-#landing-play .icon-pause,
-#landing-play.is-playing .icon-play {
-    display: none;
-}
-#landing-play.is-playing .icon-pause {
-    display: block;
-}
-.fadeslideU {
-    animation: fadeslideU 1s ease-in;
-}
-
-.column {
-    width: 50%;
-    padding: 10px;
-    float: left;
-    text-align: left;
-}
-
-#concert-heading-border {
-    width: 40%;
-    padding: 25px;
-}
-
-#in-concert-heading {
-    font-size: 0.8rem;
-    text-align: left;
-    margin-bottom: 0px;
-}
-
-.hover-icon {
-    pointer-events: auto;
-    opacity: 0.2;
-    color: rgb(255, 255, 255);
-    transition: color 0.2s ease;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.img-wrapper {
-    position: relative;
-    width: 100%;
-    height: 87.5vh;
-}
-
-.concert {
-    background-color: var(--main-evergreen-half);
-    /* background-image: url('/assets/archive/awake/TLP_Christmas_Banner.png');
-    background-size: contain; */
-    position: relative;
-    z-index: 1000;
-    height: 100%;
-}
-
-#banner-img {
-    width: 100%;
-    height: 100%;
-}
-
-#banner-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-}
-
-#concert-poster {
-    position: absolute;
-    width: 100vw;
-    height: 100vh;
-    margin: 0;
-}
-
-.concert-hover {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    inset: 0;
-
-}
-
-.concert-hover-left, .concert-hover-right {
-    position: absolute;
-    margin: 0;
-    pointer-events: auto;
-}
-
-
-.concert-overlay-full {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0);
-    pointer-events: none;
-    transition: background 0.6s ease;
-}
-
-.icon-overlay-left, .icon-overlay-right {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    pointer-events: none;
-}
-
-/* .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.gallery img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 8px;
-    transition: transform 0.3s, box-shadow 0.3s;
-    cursor: pointer;
-}
-
-.gallery img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-} */
-
-.media {
-    flex-direction: column;
-}
-.horiz-gallery {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 22vh;
-    grid-template-rows: max-content max-content;
-    gap: 0.5rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    scroll-snap-type: x mandatory;
-    touch-action: pan-y pinch-zoom;
-    padding: 0 1rem;
-}
-
-/* .gallery-img-container {
-    width: 100%;
-    aspect-ratio: 1/1;
-    overflow: hidden;
-    scroll-snap-align: start;
-} */
-
-.horiz-gallery img {
-    height: 100%;
-    width: 100%;
-    border-radius: 8px;
-    object-fit: cover;
-    object-position: center top;
-    scroll-snap-align: start;
-    cursor: pointer;
-}
-
-
-@media (min-width: 426px) {
-    .concert-hover-left, .concert-hover-right {
-        top: 0;
-        width: 40%;
-        height: 100%;
-    }
-    .icon-overlay-left, .icon-overlay-right {
-        top: 0;
-        width: 40%;
-        height: 100%;
-    }
-}
-
-@media (max-width: 425px) {
-    #concert-poster, .concert-hover {
-        width: 100%;
-        height: 100%;
-        inset: 0;
-    }
-    .concert-hover {
-        position: absolute;
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        inset: 0;
-    }
-    .concert-hover-left:hover ~ .concert-overlay-full,
-    .concert-hover-right:hover ~ .concert-overlay-full,
-    .concert-hover-left:hover ~ .icon-overlay-left .hover-icon,
-    .concert-hover-right:hover ~ .icon-overlay-right .hover-icon {
-      background: none;
-      opacity: 0;
-      transform: none;
-    }
-
-    .icon-overlay-left {
-        position: absolute;
-        width: fit-content;
-        left: 0;
-        top: 67%;
-
-    }
-
-    .icon-overlay-right {
-        position: absolute;
-        width: fit-content;
-        left: 0;
-        top: 83%;
-    }
-}
-
-.concert-hover-left:hover ~ .concert-overlay-full {
-    background: rgba(0, 0, 180, 0.3);
-}
-.concert-hover-right:hover ~ .concert-overlay-full {
-    background: rgba(0, 0, 180, 0.3);
-}
-
-.concert-hover-left, .icon-overlay-left { left: 0; }
-
-.concert-hover-right, .icon-overlay-right { right: 0; }
-
-.concert-hover:has(.icon-overlay-left .hover-icon:hover) .icon-overlay-left .hover-icon,
-.concert-hover-left:hover ~ .icon-overlay-left .hover-icon
-{
-    opacity: 1;
-    transform: scale(1);
-}
-
-.concert-hover:has(.icon-overlay-right .hover-icon:hover) .icon-overlay-right .hover-icon,
-.concert-hover-right:hover ~ .icon-overlay-right .hover-icon {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.icon-overlay-left .hover-icon:hover {
-    /* color: rgb(20, 132, 74) */
-    color: rgb(200, 200, 0);
-
-}
-.icon-overlay-right .hover-icon:hover {
-    color: rgb(200, 200, 0);
-}
-
-@media (hover: none) and (pointer: coarse) {
-
-    /* tap-to-toggle */
-    .concert-hover.active .concert-overlay-full {
-        background: rgba(0, 0, 180, 0.3);
-        pointer-events: auto;
-    }
-
-    .concert-hover.active .icon-overlay-left .hover-icon,
-    .concert-hover.active .icon-overlay-right .hover-icon {
-        opacity: 1;
-        transform: scale(1);
-        pointer-events: auto; /* allows clicking icons */
-    }
-}
-
-.mission {
-    /* background-color: #55776c; */
-    background-color: var(--main-evergreen);
-    /* background-image: url('/assets/archive/TLP-Group-Crop.jpg'); */
-    background-size: contain;
-    background-position: center;
-    top: 30px;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    box-sizing: border-box;
-}
-
-#mission {
-    background-color: var(--main-evergreen-half); flex-direction: column; justify-content: center;
-}
-
-
-.singers {
-    background-color: var(--neutral-lily-half);
-}
-.projects {
-    background-color: var(--neutral-brown);
-}
-.content {
-    background-color: #4b3930;
-}
-.media {
-    background-color: var(--accent-maris);
-}
-
-.embla {
-    max-width: 80vw;
-    min-width: 0;
-    max-height: 80vh;
-    min-height: 0;
-    margin: auto;
-    --slide-height: 19rem;
-    --slide-spacing: 1rem;
-    --slide-size: 100%;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-.embla__viewport {
-    overflow: hidden;
-  }
-.embla__container {
-    display: flex;
-    height: auto;
-    max-height: inherit;
-    max-width: inherit;
-    touch-action: pan-y pinch-zoom;
-    margin-left: calc(var(--slide-spacing) * -1);
-}
-.embla__slide {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10vw;
-    overflow: hidden;
-    transform: translate3d(0, 0, 0);
-    flex: 0 0 var(--slide-size);
-    min-width: 0;
-    box-sizing: border-box;
-    padding-left: var(--slide-spacing);
-}
-.embla__slide__number {
-    box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-    border-radius: 1.8rem;
-    font-size: 4rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: var(--slide-height);
-    user-select: none;
-  }
-.embla__slide img {
-    display: block;
-    border-radius: 999px;
-    max-width: 20vw; /* Scale image */
-    width: auto; /* Maintain aspect ratio */
-    height: auto; /* Maintain aspect ratio */
-    object-fit: contain; /* Ensure the image fits without being cropped */
-}
-.embla__slide .slide-text {
-    max-width: 40%;
-    padding: 10px;
-}
-.embla__controls {
-    width: 90%;
-    gap: 1.2rem;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    margin-inline: auto;
-}
-
-.desc {
-    text-align: left;
-}
-.desc-name {
-    /* styling here relates to font styling, not the font-family. font-family is explicitly chained with desc-name class (ie. class = desc-name ->ibm-serif<- */
-    font-size: 1.2rem;
-}
-.desc-part {
-    font-size: 1.1rem;
-    margin-bottom: 10%;
-}
-
-.desc-desc {
-    font-size: 0.6rem;
-}
-
-/* EMBLA BUTTONS */
-.embla__buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    
-    align-items: center;
-}
-
-.embla__button {
-    -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
-    -webkit-appearance: none;
-    appearance: none;
-    background-color: transparent;
-    touch-action: manipulation;
-    display: inline-flex;
-    text-decoration: none;
-    cursor: pointer;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-    width: 2rem;
-    height: 2rem;
-    z-index: 1;
-    border-radius: 50%;
-    color: var(--text-body);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.embla__button:hover {
-    animation: pulse 1.5s infinite;
-}
-.embla__button:disabled {
-    color: var(--detail-high-contrast);
-}
-
-/* SVG OPENSOURCE */
-ion-icon {
-    font-size: 1.75rem;
-    color: var(--main-finest);
-}
-
-
-#IWLME {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    min-width: 100%;
-    min-height: 100%;
-    z-index: -1;
-    background: var(--main-evergreen-half);
-}
-
-#about-group-picture-wrapper {
-    position: fixed;
-    bottom: 0%;
-    right: 7%;
-    max-width: 40%;
-    max-height: 80%;
-    height: auto;
-    z-index: -5;
-}
-
-#about-group-picture {
-    border-radius: 45% 45% 0px 0px;
-}
-
-/* "The Lyre Project" watermark, top right — sits behind the group photo (photo is z-index -5) */
-#about-stamp-wrapper {
-    opacity: 0.5;
-    position: fixed;
-    right: 5%;
-    top: 5%;
-    max-width: 18%;
-    max-height: 18%;
-    z-index: -6;
-}
-
-
-.about-us-heading {
-    font-style: italic;
-    font-size: 3rem;
-    text-align: left;
-    margin: auto 0;
-    color: inherit;
-}
-
-.about-us {
-    font-weight: 100;
-    font-size: 0.65rem;
-    text-align: left;
-    color: inherit;
-}
-
-#about-wrapper {
-    visibility: visible;
-    display: grid;
-    grid-template-columns: 2fr 2fr;
-    width: 70%;
-    gap: 4rem;
-}
-
-#about-wrapper-mobile {
-    visibility: none;
-    display: none;
-}
-
-/* FEATURED PROJECTS — mirrors the About Us layout (same heading style, same width) */
-.projects-wrapper {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    align-items: center;
-    width: 70%;
-    gap: 4rem;
-    color: var(--neutral-lily);
-}
-.projects-wrapper .about-us-heading {
-    font-size: 2.5rem; /* a bit smaller than About Us (3rem) since the phrase is longer */
-    line-height: 1.1; /* the heading wraps onto two lines here; keep them together */
-    margin-bottom: 0.75rem; /* breathing room above the caption */
-}
-.projects-videos {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    transform: translateX(4vw); /* nudge right to balance the heading — raise/lower to taste */
-}
-.projects-videos .video-container {
-    /* as wide as the column, but never so tall that two don't fit between header and footer */
-    width: min(100%, calc((100vh - 280px) / 2 * 16 / 9));
-}
-#projects-stamp-wrapper {
-    z-index: -1;
-    opacity: 0.3;
-    position: fixed;
-    right: 0%;
-    bottom: 0%;
-    max-width: 30%;
-    overflow: hidden;
-}
-
-#singers-heading {
-    font-weight: 400;
-    font-style: bold;
-    letter-spacing: 0.2rem;
-    color: var(--main-finest);
-    margin-top: 15%;
-}
-
-#singers-stamp-wrapper {
-    opacity: 0.1;
-    position: fixed;
-    left: 0%;
-    max-width: 35%;
-    overflow: hidden;
-}
-
-
-#media-bg {
-    position: absolute;
-    z-index: 0;
-    height: auto;
-    width: auto;
-}
-
-.gallery-crest {
-    width: 90%;
-    font-weight: 400;
-    color: var(--neutral-lily);
-    text-align: left;
-}
-
-#gallery-heading {
-    font-style: italic;
-    font-size: 2rem;
-    text-align: left;
-    margin-top: 8%;
-    color: white;
-}
-
-.gallery-container {
-    z-index: 10;
-    width: 95vw;
-    min-height: 50vh;
-    max-width: 95vw;
-    max-height: 75vh;
-    overflow: hidden;
-    padding: 1rem 0;
-}
-
-
 
 @media (max-width: 450px) {
-    .div-mobile-only {
-        visibility: visible;
-        display: block;
+    .header {
+        font-family: monospace;
+        max-width: 98%;
+        height: 8vh;
+        width: 98%;
+        z-index: 1000;
+        overflow: visible;
+        text-overflow: ellipsis;
     }
-
-
-    .div-no-mobile {
-        visibility: hidden;
+    .navbar-desktop-container {
         display: none;
     }
-
-    body {
-        font-size: calc(0.9vw + 0.4rem);
+    .navbar-mobile-container {
+        display: inline-block;
+        width: 100vw;
+        cursor: pointer;
+        text-align: center;
+        z-index: 5;
     }
 
-    a {
-        font-size: 1.5rem;
+    /* hamburger */
+    #navbar-mobile {
+        align-items: center;
+        justify-content: center;
     }
+    .navbar-1, .navbar-2, .navbar-3 {
+        width: 32px;
+        height: 2px;
+        background-color: var(--chrome-stamp);
+        margin: 6px 0;
+        transition: 0.3s;
+    }
+    #navbar-mobile.change > div {
+        background-color: var(--neutral-lily);
+    }
+    .change .navbar-1 { transform: translate(0, 8px) rotate(-45deg); }
+    .change .navbar-2 { opacity: 0; }
+    .change .navbar-3 { transform: translate(0, -8px) rotate(45deg); }
 
+    /* menu */
     #overlay {
         position: fixed;
         pointer-events: none;
@@ -993,63 +316,8 @@ ion-icon {
         display: none;
         z-index: 2;
     }
-
     #overlay.change {
         display: block;
-    }
-    .container {
-        width: 100%; /* Full width on mobile */
-        padding: 10px; /* Optional: add some padding to avoid touching screen edges */
-    }
-    .header {
-        font-family: monospace;
-        position: fixed;
-        top: 0;
-        left: 0;
-        max-width: 98%;
-        height: 8vh;
-        width: 98%;
-        z-index: 1000;
-        /* overflow: hidden; */
-        overflow: visible;
-        text-overflow: ellipsis;
-    }
-    /* exclusion */
-    .navbar-desktop-container {
-        display: none;
-    }
-
-
-    .navbar-mobile-container {
-        display: inline-block;
-        width: 100vw;
-        cursor: pointer;
-        text-align: center;
-        z-index: 5;
-    }
-    
-    .navbar-1, .navbar-2, .navbar-3 {
-        width: 32px;
-        height: 2px;
-        /* follows the header tone like the desktop stamp: lily on dark cards, evergreen on light
-           ones (src/js/header-tone.js) */
-        background-color: var(--chrome-stamp);
-        margin: 6px 0;
-        transition: 0.3s;
-    }
-
-    /* once open, the X sits over the dark menu overlay, so keep it light */
-    #navbar-mobile.change > div {
-        background-color: var(--neutral-lily);
-    }
-
-    .navbar-mobile-menu {
-        font-size: 2rem;
-    }
-
-    #navbar-mobile {
-        align-items: center;
-        justify-content: center;
     }
     #navbar-mobile-pop-up {
         opacity: 0;
@@ -1064,7 +332,13 @@ ion-icon {
         overflow: visible;
         z-index: 5;
     }
-
+    #navbar-mobile-pop-up.change {
+        opacity: 1;
+        pointer-events: all;
+        visibility: visible;
+        display: block;
+        border: 1px white;
+    }
     #navbar-mobile-pop-up-contents {
         flex-direction: column;
         width: fit-content;
@@ -1076,274 +350,311 @@ ion-icon {
     #navbar-mobile-pop-up-contents li .ui-icon {
         font-size: 2rem;
     }
-    
-
-    .change .navbar-1 { transform: translate(0, 8px) rotate(-45deg); }
-    .change .navbar-2 { opacity: 0; }
-    .change .navbar-3 { transform: translate(0, -8px) rotate(45deg); }
-
-    #navbar-mobile-pop-up.change {
-        opacity: 1;
-        pointer-events: all;
-        visibility: visible;
-        display: block; /* or inline-block */
-        border: 1px white;
-    }
+}
 
 
-    #concert-heading-border {
-        width: 60%;
-        padding: 25px;
-    }
+/* 6. LANDING =========================================================== */
 
-    #in-concert-heading {
-        font-size: 2rem;
-        text-align: left;
-        margin-bottom: 0px;
-    }
+.landing {
+    background-color: black;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+#IWLME {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    background: var(--main-evergreen-half);
+}
+#crest {
+    width: 55%;
+    height: 55%;
+}
+/* only the crest is in the layout, so it's centred on its own; the play button and concert
+   link hang below it */
+.landing-crest {
+    position: relative;
+    top: -5vh; /* sit slightly above the centre line */
+}
+.landing-extras {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-    .embla {
-        width: 100vw;
-        height: 100vh;
-        margin: auto;
-        --slide-height: 20rem;
-        --slide-spacing: 1rem;
-        --slide-size: 100%;
-        overflow: hidden;
-        box-sizing: border-box;
-    }
-    .embla__viewport {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      }
-    .embla__container {
-        display: flex;
-        /* width: 100%;
-        height: 100%; */
-        max-height: inherit;
-        max-width: inherit;
-        touch-action: pan-y pinch-zoom;
-        margin-left: calc(var(--slide-spacing) * -1);
-    }
-    .embla__slide {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        gap: 5vw;
-        overflow: hidden;
-        transform: translate3d(0, 0, 0);
-        flex: 0 0 var(--slide-size);
-        min-width: 0;
-        box-sizing: border-box;
-        padding-left: var(--slide-spacing);
-    }
-    
-    .embla__slide img {
-        display: block;
-        border-radius: 999px;
-        max-width: 45vw; /* Scale image */
-        width: auto; /* Maintain aspect ratio */
-        height: auto; /* Maintain aspect ratio */
-        object-fit: contain; /* Ensure the image fits without being cropped */
-    }
-    .embla__slide .slide-text {
-        max-width: 100%;
-        padding: 10px;
-        border-radius: 25%;
-    }
+/* play/pause icon under the crest */
+#landing-play {
+    all: unset; /* drop Pico button styles */
+    display: inline-flex;
+    margin-top: 1.25rem;
+    padding: 6px;
+    border-radius: 50%;
+    color: white;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    animation: fadeIn 1.5s ease-in;
+}
+#landing-play svg {
+    width: clamp(16px, 1.7vw, 24px);
+    height: auto;
+}
+#landing-play:hover,
+#landing-play:focus-visible {
+    opacity: 1;
+}
+#landing-play:focus-visible {
+    outline: 1px solid currentColor;
+}
+#landing-play svg:hover {
+    filter: none;
+}
+#landing-play .icon-pause,
+#landing-play.is-playing .icon-play {
+    display: none;
+}
+#landing-play.is-playing .icon-pause {
+    display: block;
+}
 
-    .slide-text > * {
-        text-align: center;
-        align-items: center;
-        padding: 5px;
-        margin: 0 auto;
+@media (max-width: 450px) {
+    #crest {
+        width: 77%;
     }
-    .slide-text .desc-name {
-        width: fit-content;
-        align-items: center;
-        margin: 0 auto;
-        font-size: 2.75rem;
-        padding: 1rem;
-        border: 1px solid var(--main-evergreen);
-        background-color: var(--neutral-lily);
-        border-radius: 999px;
-    }
+}
 
-    .slide-text .desc-part {
-        font-size: 2.75rem;
-    }
-    
-    .slide-text .desc-desc {
-        font-size: 1rem;
-    }
 
-    .embla__controls {
-    }
+/* 7. ABOUT ============================================================= */
 
+.mission {
+    background-color: var(--main-evergreen);
+    background-size: contain;
+    background-position: center;
+    top: 30px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    box-sizing: border-box;
+}
+#mission {
+    background-color: var(--main-evergreen-half);
+    flex-direction: column;
+    justify-content: center;
+}
+
+#about-group-picture-wrapper {
+    position: fixed;
+    bottom: 0%;
+    right: 7%;
+    max-width: 40%;
+    max-height: 80%;
+    height: auto;
+    z-index: -5;
+}
+#about-group-picture {
+    border-radius: 45% 45% 0px 0px;
+}
+#about-stamp-wrapper { /* behind the group photo */
+    opacity: 0.5;
+    position: fixed;
+    right: 5%;
+    top: 5%;
+    max-width: 18%;
+    max-height: 18%;
+    z-index: -6;
+}
+
+/* heading + paragraph style, also used by Featured Projects */
+.about-us-heading {
+    font-style: italic;
+    font-size: 3rem;
+    text-align: left;
+    margin: auto 0;
+    color: inherit;
+}
+.about-us {
+    font-weight: 100;
+    font-size: 0.65rem;
+    text-align: left;
+    color: inherit;
+}
+
+#about-wrapper {
+    visibility: visible;
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    width: 70%;
+    gap: 4rem;
+}
+#about-wrapper-mobile {
+    display: none;
+}
+
+@media (max-width: 450px) {
     #mission {
-        background-color: var(--main-evergreen-half);
-        flex-direction: column;
         justify-content: flex-start;
         padding-top: 35%;
     }
-
     #about-emblem {
-        visibility: none;
         display: none;
     }
-    
+    #about-group-picture-wrapper {
+        left: 10%;
+        width: 80vw;
+        max-width: 100%;
+    }
+    #about-group-picture {
+        width: 100%;
+        display: block;
+    }
     .about-us-heading {
-        font-style: italic;
         font-size: 5rem;
-        text-align: left;
-        margin: auto 0;
-        color: inherit;
     }
-
     .about-us {
-        font-weight: 100;
         font-size: 1.75vh;
-        text-align: left;
-        color: inherit;
     }
-
     #about-wrapper {
-        visibility: none;
         display: none;
     }
-
     #about-wrapper-mobile {
         display: grid;
         width: 85%;
         gap: 4rem;
     }
+}
 
+
+/* 8. FEATURED PROJECTS ================================================= */
+
+.projects {
+    background-color: var(--neutral-brown);
+}
+.projects-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    width: 70%;
+    gap: 4rem;
+    color: var(--neutral-lily);
+}
+.projects-wrapper .about-us-heading {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+}
+.projects-videos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transform: translateX(4vw);
+}
+.projects-videos .video-container {
+    width: min(100%, calc((100vh - 280px) / 2 * 16 / 9)); /* two fit between header and footer */
+}
+#projects-stamp-wrapper {
+    z-index: -1;
+    opacity: 0.3;
+    position: fixed;
+    right: 0%;
+    bottom: 0%;
+    max-width: 30%;
+    overflow: hidden;
+}
+
+@media (max-width: 450px) {
     .projects-wrapper {
         grid-template-columns: 1fr;
         width: 85%;
         gap: 2rem;
     }
-
+    .projects-wrapper .about-us-heading {
+        font-size: 4.25rem;
+    }
     .projects-videos {
         transform: none;
     }
-
     .projects-videos .video-container {
         width: 100%;
     }
-
-    .projects-wrapper .about-us-heading {
-        font-size: 4.25rem; /* About Us is 5rem on phones */
-    }
-
-    #crest {
-        width: 77%; /* 40% bigger than desktop's 55% */
-    }
-
-    
-    #about-group-picture-wrapper {
-        position: fixed;
-        bottom: 0%;
-        left: 10%;
-        width: 80vw;
-        max-width: 100%;
-        height: auto;
-        z-index: -5;
-    }
-
-    #about-group-picture {
-        border-radius: 45% 45% 0px 0px;
-        width: 100%;
-        height: auto;
-        display: block;
-    }
-
-    #singers-stamp-wrapper {
-        opacity: 0.1;
-        position: fixed;
-        left: 0%;
-        top: 5%;
-        max-width: 80%;
-        height: auto;
-        overflow: hidden;
-    }
-
-    #singers-stamp {
-        width: 100%;
-        height: auto;
-        object-fit: cover;
-    }
-
-    .youtube-icon {
-        width: 32px;
-        height: 32px;
-        stroke: white;
-
-    }
-
-    #singers-heading {
-        font-weight: 400;
-        font-style: bold;
-        font-size: 1rem;
-        letter-spacing: 0.2rem;
-        color: var(--main-finest);
-        margin-top: 15%;
-    }
+}
 
 
+/* 9. GALLERY =========================================================== */
 
+.media {
+    flex-direction: column;
+    background-color: var(--accent-maris);
+}
+.gallery-crest {
+    width: 90%;
+    font-weight: 400;
+    color: var(--neutral-lily);
+    text-align: left;
+}
+#gallery-heading {
+    font-style: italic;
+    font-size: 2rem;
+    text-align: left;
+    margin-top: 8%;
+    color: white;
+}
+.gallery-container {
+    z-index: 10;
+    width: 95vw;
+    min-height: 50vh;
+    max-width: 95vw;
+    max-height: 75vh;
+    overflow: hidden;
+    padding: 1rem 0;
+}
+.horiz-gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 22vh;
+    grid-template-rows: max-content max-content;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    touch-action: pan-y pinch-zoom;
+    padding: 0 1rem;
+}
+.horiz-gallery img {
+    height: 100%;
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center top;
+    scroll-snap-align: start;
+    cursor: pointer;
+}
 
-    .gallery-container {
-        max-width: 100%;
-        max-height: 75vh;
-        margin-top: 25%;
-        overflow: hidden;
-        padding: 1rem 0;
-    }
-
+@media (max-width: 450px) {
     #gallery-heading {
         position: absolute;
         top: 5%;
         width: 88%;
     }
-    
-    .horiz-gallery {
-        display: grid;
-        grid-auto-flow: column;
-        /* grid-auto-columns: 20rem;
-        grid-template-rows: repeat(3, 20rem); */
-        grid-auto-columns: 20vh;
-        grid-template-rows: max-content max-content max-content;
-        gap: 0.5rem;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        touch-action: pan-x pan-y pinch-zoom;
-        padding: 0 1rem; /* TB 0 LR 1rem */
-    }
-
-    
     #tlp-horizontal {
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
-
-    .icon-overlay-left a,
-    .icon-overlay-right a,
-    .icon-overlay-left svg,
-    .icon-overlay-right svg {
-        outline: none;
-        -webkit-tap-highlight-color: transparent;
+    .gallery-container {
+        max-width: 100%;
+        margin-top: 25%;
+    }
+    .horiz-gallery {
+        grid-auto-columns: 20vh;
+        grid-template-rows: max-content max-content max-content;
+        touch-action: pan-x pan-y pinch-zoom;
     }
 }
-
-svg:hover {
-    -webkit-filter: invert(100%); /* safari 6.0 - 9.0 */
-            filter: invert(100%);
-  }

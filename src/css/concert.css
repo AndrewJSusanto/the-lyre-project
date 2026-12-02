@@ -1,5 +1,4 @@
-/* CONCERT CARD — seasonal card below the landing card.
-   Content comes from src/data/concert.js; colours can be set per season there. */
+/* Seasonal concert card (src/js/concert.js, src/data/concert.js) */
 
 .concert-card {
     --concert-bg: var(--main-evergreen);
@@ -8,8 +7,8 @@
 
     background-color: var(--concert-bg);
     color: var(--concert-text);
-    padding: 100px 5vw 80px; /* clears the fixed header (85px) and footer (60px) */
-    align-items: safe center; /* if content is taller than the screen, overflow downward, never under the header */
+    padding: 100px 5vw 80px; /* clear the fixed header and footer */
+    align-items: safe center;
 }
 .concert-card[hidden] { display: none; }
 
@@ -22,8 +21,6 @@
     max-width: 1400px;
     max-height: 100%;
 }
-
-/* poster ------------------------------------------------------------------ */
 
 .concert-card__poster {
     display: block;
@@ -39,8 +36,6 @@
     object-fit: contain;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
-
-/* text -------------------------------------------------------------------- */
 
 .concert-card__info {
     flex: 0 1 440px;
@@ -76,8 +71,6 @@
     opacity: 0.9;
 }
 
-/* dates ------------------------------------------------------------------- */
-
 .concert-card__dates {
     list-style: none;
     margin: clamp(20px, 2.5vw, 36px) 0 0;
@@ -99,7 +92,7 @@
     border-bottom: 1px solid color-mix(in srgb, var(--concert-text), transparent 75%);
 }
 .concert-date.is-past { opacity: 0.45; }
-.concert-date span { position: static; } /* undo the global `li span { left: -10px }` in styles.css */
+.concert-date span { position: static; } /* undo global `li span` offset */
 
 .concert-date__cal {
     flex: 0 0 auto;
@@ -165,7 +158,7 @@
     text-decoration: none;
 }
 
-/* "banner" layout: wide poster on top, dates in a row beneath ------------- */
+/* "banner" layout */
 
 .concert-card--banner .concert-card__inner {
     flex-direction: column;
@@ -193,8 +186,6 @@
     margin: 0;
 }
 
-/* phones: stack everything and let the card grow taller than the screen ---- */
-
 @media (max-width: 450px) {
     .concert-card {
         max-height: none;
@@ -220,8 +211,19 @@
     .concert-date__link { margin-left: 80px; }
 }
 
-/* "In Concert: <title>" link on the landing card */
+/* landing link: "In Concert Now: <title>" */
+#concert-heading-border {
+    width: 40%;
+    padding: 25px;
+    margin-top: 1.5rem;
+}
+#in-concert-heading {
+    font-size: 0.72rem;
+    text-align: left;
+    margin-bottom: 0px;
+}
 #concert-redirect {
+    font-size: inherit;
     color: var(--main-finest);
     text-decoration: none;
 }
@@ -230,16 +232,47 @@
     text-underline-offset: 4px;
 }
 
-/* "POSTER" LAYOUT ----------------------------------------------------------
-   The poster is the whole card. It's shown at its true shape, as large as the screen allows,
-   and a blurred copy of the same image fills any leftover space, so nothing is stretched or
-   cropped. Each date printed on the poster gets an invisible clickable box (hotspots in
-   src/data/concert.js); hovering one spotlights that date and shows its button. */
+.in-concert-label,
+.in-concert-season {
+    font-family: "IBM Plex Serif", serif;
+    font-style: italic;
+    font-weight: 300;
+}
 
+/* with title artwork (landingImage): no outline, box hugs its contents, whole box clickable */
+#concert-heading-border.has-title-art {
+    position: relative;
+    border-color: transparent;
+    width: auto;
+    max-width: 88vw;
+    padding: 8px 14px;
+}
+#concert-heading-border.has-title-art #in-concert-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2em;
+    white-space: nowrap;
+}
+#concert-heading-border.has-title-art #concert-redirect::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.concert-redirect__art {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 2.6em;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+#concert-heading-border.has-title-art:hover .concert-redirect__art {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 10px rgba(243, 235, 211, 0.35));
+}
+/* "poster" layout: poster at its true shape over a blurred copy, dates are hotspots */
 .concert-card--poster {
-    /* keep the poster inside the space between the fixed header and footer, so the menu text
-       never sits on the poster's edge. The menu text grows with screen width (it ends ~7vw down),
-       so the top gap does too: at least 95px, or menu text + ~12px on wider screens. */
+    /* space kept clear for the header (its text grows ~7vw) and footer */
     --spread-top: max(95px, calc(7.2vw + 14px));
     --spread-bottom: 70px;
     position: relative;
@@ -251,14 +284,14 @@
 
 .concert-spread__backdrop {
     position: absolute;
-    inset: -60px; /* bleed past the edges so the blur has no soft border */
+    inset: -60px; /* hide the blur's soft edges */
     background: var(--concert-bg) center / cover no-repeat;
     filter: blur(28px) brightness(0.55) saturate(1.1);
 }
 
 .concert-spread__frame {
-    --poster-ratio: 16 / 9; /* replaced with the real image shape once it loads */
-    --poster-scale: 0.8;    /* 1 = edge to edge; 0.8 = 20% smaller, blurred poster shows around it */
+    --poster-ratio: 16 / 9; /* set from the loaded image */
+    --poster-scale: 0.8;
     position: relative;
     z-index: 1;
     width: min(
@@ -266,7 +299,7 @@
         (100vh - var(--spread-top) - var(--spread-bottom)) * var(--poster-ratio)
     );
     aspect-ratio: var(--poster-ratio);
-    overflow: hidden; /* keeps the hover spotlight inside the poster */
+    overflow: hidden; /* keep the spotlight inside the poster */
     box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
 }
 
@@ -288,14 +321,12 @@
     border-radius: 10px;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
-    /* The spotlight is a huge shadow around the date. It's always there at full size and only its
-       darkness changes, so it fades in place instead of growing outward from the box. */
+    /* spotlight: a full-size shadow that only changes opacity, so it fades rather than grows */
     box-shadow: 0 0 0 100vmax rgba(3, 8, 26, 0);
-    transition: box-shadow 0.45s ease 0.025s; /* 0.12s = pause before it fades in AND out */
+    transition: box-shadow 0.45s ease 0.025s;
 }
 .concert-spot.is-past { display: none; }
 
-/* spotlight: dim the rest of the poster around the hovered date */
 .concert-spot:hover,
 .concert-spot:focus-visible {
     z-index: 2;
@@ -306,8 +337,20 @@
     outline-offset: 2px;
 }
 
-/* phones: poster goes edge to edge again (the scaled-down frame made the date text too small) */
 @media (max-width: 450px) {
+    #concert-heading-border {
+        width: 60%;
+    }
+    #in-concert-heading {
+        font-size: 2rem;
+    }
+    #concert-heading-border.has-title-art #in-concert-heading {
+        gap: 0.9em;
+    }
+    .concert-redirect__art {
+        height: 2.3em;
+    }
+    /* poster edge to edge on phones */
     .concert-card--poster {
         --spread-top: 0px;
         --spread-bottom: 0px;

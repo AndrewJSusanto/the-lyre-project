@@ -1,14 +1,12 @@
-// Builds the seasonal concert card from src/data/concert.js.
-// Edit the data file each season — this file only controls the markup.
+// Seasonal concert card, landing link and nav link, built from src/data/concert.js.
 import { concert } from '../data/concert.js';
 
-const MOBILE_QUERY = '(max-width: 450px)'; // matches the site's mobile breakpoint in styles.css
+const MOBILE_QUERY = '(max-width: 450px)';
 
-// "poster" layout picks the image by screen SHAPE, not width, so the art always fills as much as it can:
+// "poster" layout picks its image by screen shape; anything wider than these uses the banner
 const SPREAD_QUERIES = {
-  mobile: '(max-aspect-ratio: 13/20)', // tall and narrow (phones)            -> 9:16 image
-  portrait: '(max-aspect-ratio: 6/5)', // portrait tablets, tall windows      -> 4:5 image
-  // anything wider                                                          -> banner (16:9)
+  mobile: '(max-aspect-ratio: 13/20)',
+  portrait: '(max-aspect-ratio: 6/5)',
 };
 const LAYOUTS = ['side', 'banner', 'poster'];
 
@@ -28,7 +26,7 @@ export function renderConcert() {
   slot.hidden = false;
 
   if (concert.showInNav) addNavLinks();
-  if (concert.showOnLanding) addLandingLink(concert.title);
+  if (concert.showOnLanding) addLandingLink(concert);
 }
 
 // --- visibility -----------------------------------------------------------
@@ -42,7 +40,7 @@ function isShowing(c) {
   return true;
 }
 
-// "2026-12-12" -> local-time Date (avoids the off-by-one-day you get from new Date("2026-12-12"))
+// local time; new Date("2026-12-12") would be UTC and can land on the previous day
 function parseDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(y, m - 1, d);
@@ -132,7 +130,7 @@ function buildDate(d) {
   return li;
 }
 
-// --- "poster" layout: the poster fills the card, each printed date is clickable ---
+// --- "poster" layout --------------------------------------------------------
 
 function buildSpread(c) {
   const p = c.poster || {};
@@ -142,7 +140,6 @@ function buildSpread(c) {
     mobile: p.mobile || p.portrait || p.banner,
   };
 
-  // blurred copy of the poster fills whatever the poster's shape doesn't cover
   const backdrop = el('div', 'concert-spread__backdrop');
 
   const frame = el('div', 'concert-spread__frame');
@@ -162,13 +159,12 @@ function buildSpread(c) {
   const spots = el('div', 'concert-spread__spots');
   frame.append(picture, spots);
 
-  // which image is showing right now (same rules as the <source> media queries above)
   const currentVariant = () =>
     window.matchMedia(SPREAD_QUERIES.mobile).matches ? 'mobile'
     : window.matchMedia(SPREAD_QUERIES.portrait).matches ? 'portrait'
     : 'banner';
 
-  // runs on first load and again whenever the browser swaps to a different image (resize/rotate)
+  // re-runs whenever the browser swaps to a different <source> (resize/rotate)
   const sync = () => {
     if (!img.naturalWidth) return;
     frame.style.setProperty('--poster-ratio', `${img.naturalWidth} / ${img.naturalHeight}`);
@@ -224,7 +220,9 @@ function addNavLinks() {
   });
 }
 
-function addLandingLink(title) {
+function addLandingLink(c) {
+  const title = c.title;
+  const image = c.landingImage;
   const landing = document.getElementById('landing');
   if (!landing) return;
 
@@ -232,31 +230,47 @@ function addLandingLink(title) {
   wrap.id = 'concert-heading-border';
   const heading = el('h2', 'text-lily ibm-serif');
   heading.id = 'in-concert-heading';
-  heading.append('In Concert:   ');
-  const link = el('a', 'concertlink', title);
+  heading.append(el('span', 'in-concert-label', 'In Concert Now:'), ' ');
+  const link = el('a', 'concertlink', image ? null : title);
   link.id = 'concert-redirect';
   link.href = '#concert';
-  link.style.fontSize = 'inherit';
-  // the landing card toggles the background video on click — don't let this link do that
+  if (image) {
+    wrap.classList.add('has-title-art');
+    const art = document.createElement('img');
+    art.src = image;
+    art.alt = title;
+    art.className = 'concert-redirect__art';
+    art.decoding = 'async';
+    link.append(art);
+  }
+  // don't let the click reach the landing card's video toggle
   link.addEventListener('click', (e) => e.stopPropagation());
   heading.append(link);
+
+  const tag = c.showSeasonOnLanding ? seasonTag(c) : '';
+  if (tag) heading.append(' ', el('span', 'in-concert-season', tag));
+
   wrap.append(heading);
-  landing.append(document.createElement('br'), wrap);
+  (document.getElementById('landing-extras') || landing).append(wrap);
 }
 
 // --- helpers --------------------------------------------------------------
 
+// "Christmas 2026"; year defaults to the first date's year
+function seasonTag(c) {
+  const year = c.year ?? (c.season && c.dates?.[0] ? parseDate(c.dates[0].date).getFullYear() : '');
+  return [c.season, year].filter(Boolean).join(' ');
+}
+
 function applyColors(node, colors = {}) {
   if (colors.background) {
     node.style.setProperty('--concert-bg', colors.background);
-    // a light background makes the header/footer switch to dark text (see header-tone.js)
     if (isLightColor(colors.background)) node.dataset.tone = 'light';
   }
   if (colors.text) node.style.setProperty('--concert-text', colors.text);
   if (colors.accent) node.style.setProperty('--concert-accent', colors.accent);
 }
 
-// "#F0EAE3" -> true. Uses perceived brightness; anything clearly above the midpoint counts as light.
 function isLightColor(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return false;

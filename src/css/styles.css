@@ -144,6 +144,7 @@ html {
     scroll-behavior: smooth;
     font-size: 2vw;
     font-family: "Figtree", serif;
+    /* Snapping between cards is handled by src/js/card-snap.js (adjustable range and speed). */
 }
 body {
     background-color: var(--neutral-lily);
@@ -161,7 +162,7 @@ p {
     color: var(--neutral-lily);
 }
 .ui-icon {
-    color: white;
+    color: var(--chrome-fg, white); /* header/footer flip this on light cards — see HEADER / FOOTER TONE */
     font-size: 0.65rem;
 }
 .ui-icon:hover:not(.concertlink) {
@@ -179,6 +180,15 @@ p {
     0.5px 0.5px 0 #fff,
     -2px -5px 0px var(--main-lyrica);
     transition: 0.2s ease 0s;
+}
+/* Header links: same feel as the singer-name bolding on the Singers card.
+   Hover on:  wait 0.05s, then ease in over 0.2s. (The singers' wait is HOVER_DELAY in src/js/singers.js.)
+   Hover off: no wait, ease out over 0.15s. */
+.header .ui-icon {
+    transition: color 0.15s ease, font-weight 0.15s ease, text-shadow 0.15s ease;
+}
+.header .ui-icon:hover:not(.concertlink) {
+    transition: color 0.2s ease 0.05s, font-weight 0.2s ease 0.05s, text-shadow 0.2s ease 0.05s;
 }
 li span {
     position: relative;
@@ -244,6 +254,36 @@ article {
     z-index: 900;
 }
 
+/* HEADER / FOOTER TONE
+   src/js/header-tone.js adds .on-light to the header/footer while they sit over a card marked
+   data-tone="light" in index.html (currently: Singers). Light text otherwise. */
+.header, .footer {
+    --chrome-fg: white;
+    --chrome-stamp: var(--neutral-lily);
+}
+.header.on-light, .footer.on-light {
+    --chrome-fg: var(--main-evergreen);
+    --chrome-stamp: var(--main-evergreen);
+}
+#navbar-mobile-pop-up {
+    --chrome-fg: white; /* the open phone menu sits on a dark overlay */
+}
+.footer .ui-icon {
+    transition: color 0.3s ease;
+}
+.footer.on-light svg:hover {
+    filter: none; /* the global invert-on-hover would turn evergreen icons pink */
+}
+.header-stamp {
+    display: block;
+    width: clamp(50px, 6vw, 100px);
+    aspect-ratio: 520 / 600;
+    background-color: var(--chrome-stamp);
+    -webkit-mask: url('/assets/logos/TLP-Stamp.png') center / contain no-repeat;
+    mask: url('/assets/logos/TLP-Stamp.png') center / contain no-repeat;
+    transition: background-color 0.3s ease;
+}
+
 /* FOOTER ELEMENTS, SM ICONS */
 .small-button {
     height: 50px;
@@ -258,35 +298,6 @@ article {
     color: black;
 }
 
-#projects-title {
-    position: absolute;
-    top: 12%;
-    left: 0;
-}
-
-.title-container {
-    width: 30%;
-    padding: 20px 0;
-    color: white;
-}
-.grid-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.media-container {
-    display: flex;
-    flex-direction: column;
-    gap: 10%;
-    margin-left: 5%;
-    width: 75%;
-
-}
-
-.media-container.div-mobile-only {
-    display: none;
-}
 
 img {
     pointer-events: none;
@@ -306,9 +317,6 @@ img {
     color: white;
 }
 .video-container {
-    flex: 1; /* Each div takes up equal width */
-    height: 38vh; /* Ensure both divs take full height */
-    margin: 0 10px; /* Space between divs, adjust as needed */
     overflow: hidden; /* Hide any overflow from the embedded content */
     aspect-ratio: 16 / 9;
 }
@@ -340,10 +348,56 @@ img {
 /* CARD SPECIFIC */
 .landing {
     background-color: black;
+    /* clicking toggles the video, so don't let double-clicks select/highlight the crest */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .attention {
     animation: fadeIn 1.5s ease-in;
+}
+
+/* Landing crest (logo) — phones get a larger size in the max-width: 450px block below */
+#crest {
+    width: 55%;
+    height: 55%;
+}
+
+/* Play/pause hint under the landing crest — same size as the footer icons */
+#landing-play {
+    all: unset; /* drop Pico's full-width button styling */
+    display: inline-flex;
+    margin-top: 1.25rem;
+    padding: 6px;
+    border-radius: 50%;
+    color: white;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    animation: fadeIn 1.5s ease-in;
+}
+#landing-play svg {
+    /* 24px on desktop (same as the footer icons), shrinking with the screen down to 16px on phones */
+    width: clamp(16px, 1.7vw, 24px);
+    height: auto;
+}
+#landing-play:hover,
+#landing-play:focus-visible {
+    opacity: 1;
+}
+#landing-play:focus-visible {
+    outline: 1px solid currentColor;
+}
+#landing-play svg:hover {
+    filter: none; /* the global invert-on-hover would turn it black */
+}
+#landing-play .icon-pause,
+#landing-play.is-playing .icon-play {
+    display: none;
+}
+#landing-play.is-playing .icon-pause {
+    display: block;
 }
 .fadeslideU {
     animation: fadeslideU 1s ease-in;
@@ -714,48 +768,6 @@ img {
     font-size: 0.6rem;
 }
 
-/* EMBLA DOTS (currently trialing arrows) */
-.embla__dots {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    align-self: center;
-}
-.embla__dot {
-    -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
-    -webkit-appearance: none;
-    appearance: none;
-    background-color: transparent;
-    outline: 0.05rem solid white;
-    touch-action: manipulation;
-    display: inline-flex;
-    text-decoration: none;
-    cursor: pointer;
-    border: 0;
-    padding: 0;
-    margin: 5px;
-    width: 0.5rem;
-    height: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-}
-.embla__dot:after {
-    box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    content: '';
-}
-.embla__dot--selected:after {
-    box-shadow: inset 0 0 0 0.2rem var(--text-body);
-    background-color: white;
-}
-
 /* EMBLA BUTTONS */
 .embla__buttons {
     display: grid;
@@ -793,10 +805,6 @@ img {
 .embla__button:disabled {
     color: var(--detail-high-contrast);
 }
-.embla__button__svg {
-    width: 35%;
-    height: 35%;
-}
 
 /* SVG OPENSOURCE */
 ion-icon {
@@ -829,8 +837,19 @@ ion-icon {
     border-radius: 45% 45% 0px 0px;
 }
 
+/* "The Lyre Project" watermark, top right — sits behind the group photo (photo is z-index -5) */
+#about-stamp-wrapper {
+    opacity: 0.5;
+    position: fixed;
+    right: 5%;
+    top: 5%;
+    max-width: 18%;
+    max-height: 18%;
+    z-index: -6;
+}
 
-#about-us-heading {
+
+.about-us-heading {
     font-style: italic;
     font-size: 3rem;
     text-align: left;
@@ -838,7 +857,7 @@ ion-icon {
     color: inherit;
 }
 
-#about-us {
+.about-us {
     font-weight: 100;
     font-size: 0.65rem;
     text-align: left;
@@ -858,6 +877,40 @@ ion-icon {
     display: none;
 }
 
+/* FEATURED PROJECTS — mirrors the About Us layout (same heading style, same width) */
+.projects-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    width: 70%;
+    gap: 4rem;
+    color: var(--neutral-lily);
+}
+.projects-wrapper .about-us-heading {
+    font-size: 2.5rem; /* a bit smaller than About Us (3rem) since the phrase is longer */
+    line-height: 1.1; /* the heading wraps onto two lines here; keep them together */
+    margin-bottom: 0.75rem; /* breathing room above the caption */
+}
+.projects-videos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transform: translateX(4vw); /* nudge right to balance the heading — raise/lower to taste */
+}
+.projects-videos .video-container {
+    /* as wide as the column, but never so tall that two don't fit between header and footer */
+    width: min(100%, calc((100vh - 280px) / 2 * 16 / 9));
+}
+#projects-stamp-wrapper {
+    z-index: -1;
+    opacity: 0.3;
+    position: fixed;
+    right: 0%;
+    bottom: 0%;
+    max-width: 30%;
+    overflow: hidden;
+}
+
 #singers-heading {
     font-weight: 400;
     font-style: bold;
@@ -867,22 +920,13 @@ ion-icon {
 }
 
 #singers-stamp-wrapper {
-    opacity: 0.2;
+    opacity: 0.1;
     position: fixed;
     left: 0%;
     max-width: 35%;
     overflow: hidden;
 }
 
-#projects-heading {
-    /* font-size: 1rem;
-    font-weight: 300;
-    letter-spacing: 0.1rem; */
-    font-style: italic;
-    font-size: 1.2rem;
-    margin: auto 0;
-    color: inherit;
-}
 
 #media-bg {
     position: absolute;
@@ -924,9 +968,6 @@ ion-icon {
         display: block;
     }
 
-    .media-container.div-mobile-only {
-        display: flex;
-    }
 
     .div-no-mobile {
         visibility: hidden;
@@ -978,9 +1019,6 @@ ion-icon {
         display: none;
     }
 
-    #grid-desktop {
-        display: none;
-    }
 
     .navbar-mobile-container {
         display: inline-block;
@@ -993,10 +1031,16 @@ ion-icon {
     .navbar-1, .navbar-2, .navbar-3 {
         width: 32px;
         height: 2px;
-        background-color: var(--neutral-lily);
+        /* follows the header tone like the desktop stamp: lily on dark cards, evergreen on light
+           ones (src/js/header-tone.js) */
+        background-color: var(--chrome-stamp);
         margin: 6px 0;
         transition: 0.3s;
-        box-shadow: 0 0 1px 1px black;
+    }
+
+    /* once open, the X sits over the dark menu overlay, so keep it light */
+    #navbar-mobile.change > div {
+        background-color: var(--neutral-lily);
     }
 
     .navbar-mobile-menu {
@@ -1034,9 +1078,9 @@ ion-icon {
     }
     
 
-    .change .navbar-1 { box-shadow: none; transform: translate(0, 8px) rotate(-45deg); }
+    .change .navbar-1 { transform: translate(0, 8px) rotate(-45deg); }
     .change .navbar-2 { opacity: 0; }
-    .change .navbar-3 { box-shadow: none; transform: translate(0, -8px) rotate(45deg); }
+    .change .navbar-3 { transform: translate(0, -8px) rotate(45deg); }
 
     #navbar-mobile-pop-up.change {
         opacity: 1;
@@ -1153,7 +1197,7 @@ ion-icon {
         display: none;
     }
     
-    #about-us-heading {
+    .about-us-heading {
         font-style: italic;
         font-size: 5rem;
         text-align: left;
@@ -1161,7 +1205,7 @@ ion-icon {
         color: inherit;
     }
 
-    #about-us {
+    .about-us {
         font-weight: 100;
         font-size: 1.75vh;
         text-align: left;
@@ -1177,6 +1221,28 @@ ion-icon {
         display: grid;
         width: 85%;
         gap: 4rem;
+    }
+
+    .projects-wrapper {
+        grid-template-columns: 1fr;
+        width: 85%;
+        gap: 2rem;
+    }
+
+    .projects-videos {
+        transform: none;
+    }
+
+    .projects-videos .video-container {
+        width: 100%;
+    }
+
+    .projects-wrapper .about-us-heading {
+        font-size: 4.25rem; /* About Us is 5rem on phones */
+    }
+
+    #crest {
+        width: 77%; /* 40% bigger than desktop's 55% */
     }
 
     
@@ -1198,7 +1264,7 @@ ion-icon {
     }
 
     #singers-stamp-wrapper {
-        opacity: 0.2;
+        opacity: 0.1;
         position: fixed;
         left: 0%;
         top: 5%;
@@ -1229,24 +1295,8 @@ ion-icon {
         margin-top: 15%;
     }
 
-    #projects-title {
-        position: relative;
-        width: 100%;
-    }
 
-    #projects-heading {
-        font-weight: 400;
-        letter-spacing: 0.08rem;
-        font-size: 7vw;
-    }
 
-    .media-container {
-        display: flex;
-        flex-direction: column;
-        gap: 3rem;
-        margin-left: 0;
-        width: 75%;
-    }
 
     .gallery-container {
         max-width: 100%;

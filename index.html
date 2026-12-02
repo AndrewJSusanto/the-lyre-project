@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css">
     <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/singers.css">
+    <link rel="stylesheet" href="/src/css/concert.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,17 +21,18 @@
     <!-- fslightbox -->
     <link href="https://cdn.jsdelivr.net/npm/fslightbox/index.css" rel="stylesheet">
 
-    <script src="https://unpkg.com/embla-carousel/embla-carousel.umd.js"></script>
-    <script src="https://unpkg.com/embla-carousel-autoplay/embla-carousel-autoplay.umd.js"></script>
+    <!-- Embla (phone carousel) pinned to an exact version so updates can't break the site -->
+    <script src="https://unpkg.com/embla-carousel@8.5.1/embla-carousel.umd.js"></script>
+    <script src="https://unpkg.com/embla-carousel-autoplay@8.5.1/embla-carousel-autoplay.umd.js"></script>
     <title>The Lyre Project</title>
   </head>
   <body>
-    <header class="header navbar-desktop-container" id="header">
+    <header class="header navbar-desktop-container">
         <div style="flex-direction: row;">
             <nav style="vertical-align: middle;">
                 <!-- Desktop Only or no? Not sure class=navbar-desktop-container -->
                 <div class="navbar-desktop-container"> 
-                    <img loading="lazy" src="/assets/logos/TLP-Stamp.png" style="width: clamp(50px, 6vw, 100px);">
+                    <span class="header-stamp" role="img" aria-label="The Lyre Project"></span>
                 </div>
 
                 <div class='navbar-desktop-container figtree-semibold' role="group" style="justify-content: flex; text-align: right;">
@@ -42,7 +45,7 @@
         </div>
     </header>
 
-    <header class="header navbar-mobile-container div-mobile-only" id="header">
+    <header class="header navbar-mobile-container div-mobile-only">
         <div style="flex-direction: row;">
             <nav style="position: relative; vertical-align: middle; display: flex;">
                 <!-- Desktop Only or no? Not sure class=navbar-desktop-container -->
@@ -80,64 +83,29 @@
     </header>
 
     <main class="container landing" id="landing" style="flex-direction: column;">
-        <video autoplay muted loop playsinline id="IWLME" preload="none" style="width: 100vw; height: 100vh; object-fit: cover;">
-            <source fetchpriority="high" src="/assets/video/IWLME-loop-0.95.mp4" type="video/mp4">
-            <source fetchpriority="high" src="/assets/video/IWLME-loop-0.95.mov" type="video/mp4">
-          </video>
+        <!-- No autoplay: the poster (first frame) shows until someone clicks, and only then does the
+             12 MB video start downloading. Play/pause on click is handled in src/js/index.js. -->
+        <video muted loop playsinline id="IWLME" preload="none" poster="/assets/video/IWLME-poster.jpg" style="width: 100vw; height: 100vh; object-fit: cover;">
+            <source src="/assets/video/IWLME-loop-0.95.mp4" type="video/mp4">
+        </video>
         <div class="transparent">
-            <img src="/assets/logos/emblem-text.png" id="crest" alt="Emblem Logo w/ text" style="width: 55%; height: 55%">
+            <img src="/assets/logos/emblem-text.png" id="crest" alt="The Lyre Project — Vancouver Choral Ensemble, est. 2021">
         </div>
-        <!-- <br>
-        <div class="border" id="concert-heading-border">
-            <h2 class="text-lily ibm-serif" id="in-concert-heading">In Concert: &nbsp &nbsp <a class="concertlink" href="#concert" id="concert-redirect" style="font-size: inherit;">Awake, A TLP Christmas Concert</a></h2>
-        </div> -->
+        <!-- Play/pause hint under the crest. Clicking it bubbles up to the landing card's own
+             click handler (src/js/index.js), which toggles the video and swaps this icon. -->
+        <button type="button" id="landing-play" aria-label="Play background video">
+            <svg class="icon-play" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3.7v16.6a1.2 1.2 0 0 0 1.84 1.02l13.3-8.3a1.2 1.2 0 0 0 0-2.04L7.84 2.68A1.2 1.2 0 0 0 6 3.7Z" fill="currentColor"/>
+            </svg>
+            <svg class="icon-pause" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4.5" y="3" width="5.5" height="18" rx="1.2" fill="currentColor"/>
+                <rect x="14" y="3" width="5.5" height="18" rx="1.2" fill="currentColor"/>
+            </svg>
+        </button>
     </main>
 
-    <!-- concert container -->
-    <!-- <main class="container concert" id="concert">
-        <div class="img-wrapper" id="concert-poster">
-            <picture id="banner-img">
-                <source
-                    media="(min-width: 768px)"
-                    srcset="/assets/archive/awake/TLP_Christmas_Banner.png"
-                />
-                <source
-                    media="(min-width: 426px)"
-                    srcset="/assets/archive/awake/TLP_Christmas_Desktop.png"
-                />
-                <img src="/assets/archive/awake/TLP_Christmas_Mobile.png">
-            </picture>
-        </div>
-
-        <div class="concert-hover">
-            <div class="concert-hover-left"></div>
-            <div class="concert-hover-right"></div>
-
-
-            <div class="concert-overlay-full"></div>
-
-            <div class="icon-overlay-left">
-                <a style="text-decoration: none" href="https://www.facebook.com/share/19vKkGL3BW/" target="_blank">
-                    <svg class="hover-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M9.19795 21.5H13.198V13.4901H16.8021L17.198 9.50977H13.198V7.5C13.198 6.94772 13.6457 6.5 14.198 6.5H17.198V2.5H14.198C11.4365 2.5 9.19795 4.73858 9.19795 7.5V9.50977H7.19795L6.80206 13.4901H9.19795V21.5Z"
-                            fill="currentColor"
-                        />
-                    </svg>
-                </a>
-            </div>
-            <div class="icon-overlay-right">
-                <a style="text-decoration: none" href="https://www.facebook.com/share/1ADkgNXdNT/" target="_blank">
-                    <svg class="hover-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M9.19795 21.5H13.198V13.4901H16.8021L17.198 9.50977H13.198V7.5C13.198 6.94772 13.6457 6.5 14.198 6.5H17.198V2.5H14.198C11.4365 2.5 9.19795 4.73858 9.19795 7.5V9.50977H7.19795L6.80206 13.4901H9.19795V21.5Z"
-                            fill="currentColor"
-                        />
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </main> -->
+    <!-- Seasonal concert card: filled in from src/data/concert.js (set active: true there to show it). -->
+    <main class="container concert-card" id="concert" hidden></main>
 
     <main class="container mission" id="mission">
         <!-- <img src="/assets/logos/emblem-s.png" alt="Emblem Small" style="display: block; width: clamp(300px, 30vw, 500px); padding: 3vw 10vh; margin-left: auto; margin-right: auto;"> -->
@@ -153,14 +121,14 @@
         <div class="img-wrapper" id="about-group-picture-wrapper">
             <img id="about-group-picture" src="/assets/photos/TLP-Group-Outside-Cropped.jpg">
         </div>
-        <div class="img-wrapper" style="opacity: 0.5; position: fixed; right: 5%; top: 5%; max-width: 18%; max-height: 18%;">
-            <img src="/assets/logos/TLP-stamplogo-lily.png">
+        <div class="img-wrapper" id="about-stamp-wrapper">
+            <img src="/assets/logos/TLP-stamplogo-lily.png" alt="">
         </div>
 
         <div class="wrapper" id="about-wrapper">
             <div style="color: var(--neutral-lily);">
-                <h1 class="ibm-serif" id="about-us-heading"> About Us </h1>
-                <h2 class="figtree" id="about-us">
+                <h1 class="ibm-serif about-us-heading"> About Us </h1>
+                <h2 class="figtree about-us">
                     The Lyre Project is a choral ensemble dedicated
                     to connecting people to the beauty and depth of
                     sacred choral music. We strive for musical
@@ -181,8 +149,8 @@
 
         <div class="wrapper div-mobile-only" id="about-wrapper-mobile">
             <div style="color: var(--neutral-lily);">
-                <h1 class="ibm-serif" id="about-us-heading"> About Us </h1>
-                <h2 class="figtree" id="about-us">
+                <h1 class="ibm-serif about-us-heading"> About Us </h1>
+                <h2 class="figtree about-us">
                     The Lyre Project is a choral ensemble dedicated
                     to connecting people to the beauty and depth of
                     sacred choral music. We strive for musical
@@ -198,150 +166,62 @@
             </div>
         </div>
     </main>
-    <main class="container singers" id="singers" style="flex-direction:column;">
+    <main class="container singers" id="singers" data-tone="light" style="flex-direction:column;">
         <div>
             <h1 class="ibm-ps-heading" id="singers-heading">OUR SINGERS</h1>
         </div>
         <div class="img-wrapper" id="singers-stamp-wrapper">
             <img id="singers-stamp" src="/assets/logos/TLP-stamplogo-evergreen.png">
         </div>
+        <!-- Singers are generated from src/data/members.js — edit that file to add/remove/update singers.
+             Desktop/tablet shows the roster below; phones show the carousel. -->
+        <div class="singers-roster" id="singers-roster"></div>
         <div class="embla">
             <div class="embla__viewport">
                 <div class="embla__container">
-                    <div class="embla__slide" id="Chris">
-                        <img loading="eager" class="" src="/assets/headshots/Chris.jpg" style="filter: brightness(1.2);">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Chris Susanto</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Tenor</div>
-                            <div class="desc-desc figtree-sub text-green" id="chris-blurb">
-                                As the Artistic Director of The Lyre Project, Chris is constantly striving to bring people closer to the beauty of sacred music. Most of his days are spent thinking about music, whether it be conducting, arranging, or directing the three choirs under his leadership. In his free time, he enjoys games, puzzles, and listening to music of all genres.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Anthony">
-                        <img loading="eager" class="shadow" src="/assets/headshots/Anthony.jpg" style="filter: brightness(1.25);">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Anthony Nootebos</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Bass</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                Anthony holds a BA in Music and is a triple threat of TLP; a composer, arranger, and a singer. As a member of our ensemble, he is our second bass (as well as emergency tenor) and the only one who doesn't wear glasses.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Chiara">
-                        <img loading="lazy" class="shadow" src="/assets/headshots/Chiara.jpg" style="filter: brightness(1.25);">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Chiara Susanto</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Soprano</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                Art is a constant for our second soprano Chiara, who is a co-artist of Amichi Studio, a freelance tattoo artist, and art educator. She holds a Bachelor of Fine Arts with a specialization in Visual Art, and just ran a full marathon in Japan!
-                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Christine">
-                        <img loading="lazy" class="shadow" src="/assets/headshots/Christine.jpg" style="filter: brightness(1.25);">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Christine Uy</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Soprano</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                Our highest soprano and baker-in-residence, Christine also vibe-checks the vast majority of copy that happens at TLP, including this.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Gabriel">
-                        <img loading="lazy" class="shadow" src="/assets/headshots/Gabriel.jpg" style="filter: brightness(1.25);">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Gabriel Uy</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Tenor</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                As TLP’s second tenor, Gabriel likes cooking, chess, and playing guitar. In his downtime from his day job in accounting, he enjoys directing St. Anthony’s 5PM choir and trying new recipes from all over the world to serve at rehearsals.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Jason">
-                        <img loading="lazy" class="shadow" src="/assets/headshots/Jason.jpg">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Jason Lau</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Baritone</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                Jason has been singing since he was five years old, and his range has only expanded since then— now he is a bass of TLP! He is trilingual, loves chocolate, and plays games like League, Genshin Impact, and Honkai Star Rail.                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Megan">
-                        <img loading="lazy" class="shadow" src="/assets/headshots/Megan.jpg">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Megan Delfin</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Alto</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                Megan is our lowest alto and the mastermind behind many of our Instagram reels, being a key part of our social media team. Elementary school teacher by day, and Master’s in Classical Ed student by night, she also enjoys exploring food and history around the world.                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Michelle">
-                        <img loading="eager" class="shadow" src="/assets/headshots/Michelle.jpg">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Michelle Uy</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Alto</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                Aside from being our first alto, Michelle is our resident graphic designer and the brain behind the brand. When she’s not crafting new designs for her small business Amichi Studio, Michelle can be found hyperfixating on Broadway musicals and enjoying a <a class="ui-icon text-green" href="https://www.youtube.com/watch?v=ZvkGDqlRCvY" target="_blank" style="text-decoration: underline; font-size: inherit; color: inherit;">mancha latay</a> (known to most as a matcha latte).
-                            </div>
-                        </div>
-                    </div>
-                    <div class="embla__slide" id="Francis">
-                        <img loading="eager" class="shadow" src="/assets/headshots/Francis.jpg" style="filter: brightness(1.5);">
-                        <div class="desc slide-text">
-                            <div class="desc-name ibm-serif text-green">Francis Tan</div>
-                            <div class="desc-part ibm-serif text-green" style="font-style: italic;">Bass/Baritone</div>
-                            <div class="desc-desc figtree-sub text-green">
-                                Not only is Francis a bass, but he has arranged music for TLP and edits the audio for our social media. He’s well known for his Elmo impression, aspires to be a counsellor, and recently spent a year teaching in Japan.
-                            </div>
-                        </div>
-                    </div>
+                    <!-- slides generated from src/data/members.js -->
                 </div>
                 <div class="embla__controls">
-                    <!-- <div class="embla__dots"></div> -->
-
                     <div class="embla__buttons">
-                        <button class="embla__button embla__button--prev" type="button" style="justify-self: start;">
+                        <button class="embla__button embla__button--prev" type="button" aria-label="Previous singer">
                             <ion-icon name="arrow-back-sharp"></ion-icon>
                         </button>
-
-                        <button class="embla__button embla__button--next" type="button" style="justify-self: end;">
+                        <span class="embla__counter figtree-semibold" aria-live="polite"></span>
+                        <button class="embla__button embla__button--next" type="button" aria-label="Next singer">
                             <ion-icon name="arrow-forward-sharp"></ion-icon>
                         </button>
                     </div>
+                    <div class="embla__dots"></div>
                 </div>
             </div>
         </div>
     </main>
-    <main class="container projects" style="display: flex; flex-direction: column; align-items: center;" id="recent">
-        <!-- TEMP BACKGROUND WRAP -->
-        <div class="img-wrapper" style="z-index: -1; opacity: 0.3; position: fixed; right: 0%; bottom: 0%; max-width: 30%; overflow: hidden;">
-            <img src="/assets/logos/TLP-stamplogo-lily.png">
-        </div>
-        <div class="title-container" id="projects-title">
-            <h2 class="ibm-serif" id="projects-heading">Featured Projects</h2>
+    <main class="container projects" id="recent">
+        <div class="img-wrapper" id="projects-stamp-wrapper">
+            <img src="/assets/logos/TLP-stamplogo-lily.png" alt="">
         </div>
 
-        <div class="grid-container" id="grid-desktop">
-            <div class="media-container">
+        <!-- Same layout as About Us: heading on the left, videos stacked on the right.
+             On phones it becomes one column (heading, then videos). To add or swap a video,
+             copy a .video-container block and change the YouTube id in the embed URL. -->
+        <div class="wrapper projects-wrapper">
+            <div>
+                <h1 class="ibm-serif about-us-heading">Featured Projects</h1>
+                <!-- Caption: same style as the About Us paragraph. Placeholder — replace with your own text. -->
+                <h2 class="figtree about-us">
+                    A selection of recent performances and recordings from us.
+                    More of our music can be found on our YouTube channel.
+                </h2>
+            </div>
+            <div class="projects-videos">
                 <div class="border video-container">
-                    <iframe loading="lazy" src="https://www.youtube.com/embed/Swnf2qILrrw" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe loading="lazy" src="https://www.youtube.com/embed/Swnf2qILrrw" title="As The Deer (arr. Tan) | The Lyre Project" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
                 <div class="border video-container">
-                    <iframe loading="lazy" src="https://www.youtube.com/embed/E385afXOIXg" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe loading="lazy" src="https://www.youtube.com/embed/E385afXOIXg" title="I Will Lift Mine Eyes – Jake Runestad | The Lyre Project" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
-
-        <div class="div-mobile-only media-container">
-            <div class="border video-container">
-                <iframe loading="lazy" src="https://www.youtube.com/embed/Swnf2qILrrw" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div class="border video-container">
-                <iframe loading="lazy" src="https://www.youtube.com/embed/E385afXOIXg" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </div>
-
     </main>
     <main class="container media" id="media">
         <div class="gallery-crest" id="gallery-heading">

@@ -15,3 +15,6 @@ assets/archive/
 
 # macOS
 .DS_Store
+
+# Local design previews (not deployed)
+previews/

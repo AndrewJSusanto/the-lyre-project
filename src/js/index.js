@@ -1,48 +1,13 @@
-// import { addDotBtnsAndClickHandlers } from './buttons.js';
-import { addPrevNextBtnsClickHandlers } from './buttons.js';
+import { initSingers } from './singers.js';
+import { renderConcert } from './concert.js';
+import { initHeaderTone } from './header-tone.js';
+import { initCardSnap } from './card-snap.js';
 
-
-const emblaNode = document.querySelector('.embla');
-const options = { loop: true };
-const autoplayOptions = { delay: 10000, stoponInteraction: true};
-const plugins = [EmblaCarouselAutoplay(autoplayOptions)];
-
-const rootNode = document.querySelector('.embla');
-const viewportNode = rootNode.querySelector('.embla__viewport');
-
-const buttonContainer = document.getElementById('button-container');
-const prevButtonNode = rootNode.querySelector('.embla__button--prev')
-const nextButtonNode = rootNode.querySelector('.embla__button--next')
-
-// const dotsNode = rootNode.querySelector('.embla__dots');
-const emblaApi = EmblaCarousel(viewportNode, options, plugins);
-
-const onNavButtonClick = (emblaApi) => {
-  const autoplay = emblaApi?.plugins()?.autoplay
-  if (!autoplay) return
-
-  const resetOrStop =
-    autoplay.options.stopOnInteraction === false
-      ? autoplay.reset
-      : autoplay.stop
-
-  resetOrStop()
-}
-
-// const removeDotBtnsAndClickHandlers = addDotBtnsAndClickHandlers(
-//     emblaApi,
-//     dotsNode,
-//     onNavButtonClick
-// )
-
-const removePrevNextBtnsClickHandlers = addPrevNextBtnsClickHandlers(emblaApi, prevButtonNode, nextButtonNode)
-
-
-// emblaApi.on('destroy', removeDotBtnsAndClickHandlers)
-emblaApi.on('destroy', removePrevNextBtnsClickHandlers)
-
-// prevButtonNode.addEventListener('click', embla.scrollPrev, false);
-// nextButtonNode.addEventListener('click', embla.scrollNext, false);
+// Content cards built from src/data/
+renderConcert();
+initSingers();
+initHeaderTone(); // after renderConcert, which may add or remove the concert card
+initCardSnap();
 
 
 // Autoplay onClick event to pause/play background video (click anywhere on landing)
@@ -70,15 +35,18 @@ landing.addEventListener("click", function(e) {
     }
 })
 
-// Prevents autoplay onclick event from triggering when clicking the link redirect
-// Was causing an issue with mobile navbar interaction when concert-redirect was missing.
-// Remove when no concert redirect, readd later when needed.
+// (The "In Concert" landing link stops its own click from toggling the video — see concert.js.)
 
-// var concertRedirect = document.getElementById("concert-redirect");
-// concertRedirect.addEventListener("click", function(e) {
-//   e.stopPropagation();
-// })
-
+// Play/pause icon under the crest follows the video's real state
+var playBtn = document.getElementById("landing-play");
+function syncPlayButton() {
+  var playing = !bgv.paused;
+  playBtn.classList.toggle("is-playing", playing);
+  playBtn.setAttribute("aria-label", playing ? "Pause background video" : "Play background video");
+}
+bgv.addEventListener("play", syncPlayButton);
+bgv.addEventListener("pause", syncPlayButton);
+syncPlayButton();
 
 
 // NavBar mobile interaction (injected instead)
@@ -93,32 +61,20 @@ navbar.addEventListener("click", function(e) {
   console.log(popout);
 })
 
-// Tap-on/tap-off concert card mobile interaction
-
-// document.addEventListener("DOMContentLoaded", () => {
-//   const concertCard = document.querySelectorAll(".concert-hover");
-
-//   if(window.matchMedia("(hover: none)").matches) { // hover: none describes touch devices that cannot use hover controls. 
-//     concertCard.forEach(card => { // for each member within the concert card, toggle desktop elements off and mobile/touch elements on.
-//       card.addEventListener("click", () => {
-//         card.classList.toggle("active");
-//       })
-//     })
-//   }
-// })
 const gallery = document.getElementById("cloud-gallery");
 
 function populateGallery() {
   const CLOUD_NAME = "dzvswz1rz";
   const ASSET_FOLDER = "tlp";
-  const THUMB = "c_fill,w_320,h_320,f_auto,q_auto";
+  // Cloudinary resizes and picks the best format (WebP/AVIF) on the fly:
+  const THUMB = "c_fill,w_480,h_480,f_auto,q_auto"; // grid thumbnails (sharp on high-res screens)
+  const FULL = "c_limit,w_2560,f_auto,q_auto";      // lightbox view: capped at 2560px instead of the original upload
 
-  if (gallery.children.length > 0) {
-    console.log('wat');
-  }
-  
-  const galleryURLs = Array.from({length: 47}, (_, i) => 
-    `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/tlp/gallery/${String(i+1).padStart(2,'0')}.jpg`
+  // already built (e.g. returning to the page with the back button) — don't add the photos twice
+  if (gallery.children.length > 0) return;
+
+  const galleryURLs = Array.from({length: 47}, (_, i) =>
+    `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${FULL}/tlp/gallery/${String(i+1).padStart(2,'0')}.jpg`
   );
   const thumbURLs = Array.from({length: 47}, (_, i) =>
     `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${THUMB}/tlp/gallery/${String(i+1).padStart(2,'0')}.jpg`
@@ -138,16 +94,13 @@ function populateGallery() {
     img.className = "gallery-img";
     img.loading = "lazy";
 
+    img.onerror = () => console.warn(`Image not found: ${url}`);
+
     lblink.appendChild(img);
     gallery.appendChild(lblink);
-    refreshFsLightbox();
-
-    img.onerror = () => {
-      console.warn(`Image not found: ${url}`);
-      resolve(false);
-    }
-
   })
+
+  refreshFsLightbox(); // register all the photos with the lightbox once, after they're added
 }
 
 window.addEventListener("DOMContentLoaded", populateGallery);

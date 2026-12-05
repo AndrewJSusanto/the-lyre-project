@@ -5,7 +5,8 @@
  * layout: "poster" (full-screen poster, clickable dates) | "side" | "banner"
  * poster: banner 16:9, portrait 4:5, mobile 9:16
  * hotspots: per poster image, one { x, y, w, h } box (percent) per date, same order as dates
- * dates[].link: opens on click; without one, the date opens Google Maps for the venue
+ * dates[].link: Facebook event (a Facebook icon appears beside the date when set);
+ *              a map-pin icon beside each date always opens Google Maps for the venue
  */
 
 export const concert = {
@@ -35,7 +36,7 @@ export const concert = {
       time: "7:30 PM",
       venue: "St. Augustine's Parish",
       address: "2028 W 7th Ave, Vancouver",
-      link: "",
+      link: "https://www.facebook.com/share/187gkPKqHV/",
       linkLabel: "Details",
     },
     {
@@ -43,7 +44,7 @@ export const concert = {
       time: "7:30 PM",
       venue: "Corpus Christi Parish",
       address: "6350 Nanaimo St, Vancouver",
-      link: "",
+      link: "https://www.facebook.com/share/195QPJrfnx/",
       linkLabel: "Details",
     },
     {
@@ -51,7 +52,7 @@ export const concert = {
       time: "7:30 PM",
       venue: "St. Anthony of Padua Parish",
       address: "8891 Montcalm St, Vancouver",
-      link: "",
+      link: "https://www.facebook.com/share/18svRdQEkr/",
       linkLabel: "Details",
     },
   ],

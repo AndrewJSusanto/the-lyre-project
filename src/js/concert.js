@@ -178,23 +178,32 @@ function buildSpread(c) {
   return [backdrop, frame];
 }
 
+// a date on the poster: spotlight on hover, with map-pin and Facebook icons beside it
 function buildSpot(d, box) {
   const date = parseDate(d.date);
   const when = fmt(date, { weekday: 'long', month: 'long', day: 'numeric' });
-  const hasLink = Boolean(d.link);
-  const href = hasLink ? d.link : mapsUrl(d);
-  const label = hasLink ? (d.linkLabel || 'Details') : 'Directions';
 
-  const a = el('a', 'concert-spot');
-  if (date < startOfToday()) a.classList.add('is-past');
+  const spot = el('div', 'concert-spot');
+  if (date < startOfToday()) spot.classList.add('is-past');
+  spot.style.left = `${box.x}%`;
+  spot.style.top = `${box.y}%`;
+  spot.style.width = `${box.w}%`;
+  spot.style.height = `${box.h}%`;
+
+  const actions = el('div', 'concert-spot__actions');
+  actions.append(iconLink('maps', mapsUrl(d), `Directions to ${d.venue || 'the venue'} (${when})`));
+  if (d.link) actions.append(iconLink('facebook', d.link, `Facebook event for ${when}`));
+  spot.append(actions);
+  return spot;
+}
+
+function iconLink(icon, href, label) {
+  const a = el('a', `concert-spot__icon concert-spot__icon--${icon}`);
   a.href = href;
   a.target = '_blank';
   a.rel = 'noopener';
-  a.style.left = `${box.x}%`;
-  a.style.top = `${box.y}%`;
-  a.style.width = `${box.w}%`;
-  a.style.height = `${box.h}%`;
-  a.setAttribute('aria-label', `${when}, ${d.time || ''} at ${d.venue || ''}: ${label}`.replace(/\s+/g, ' '));
+  a.setAttribute('aria-label', label);
+  a.append(el('span', 'concert-spot__glyph')); // shape comes from the SVG in concert.css
   return a;
 }
 

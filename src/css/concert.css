@@ -328,13 +328,55 @@
 .concert-spot.is-past { display: none; }
 
 .concert-spot:hover,
-.concert-spot:focus-visible {
+.concert-spot:focus-within {
     z-index: 2;
     box-shadow: 0 0 0 100vmax rgba(3, 8, 26, 0.5);
 }
-.concert-spot:focus-visible {
+
+/* map-pin + Facebook icons just right of the date */
+.concert-spot__actions {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding-left: 0.4em;
+}
+.concert-spot__icon {
+    display: block;
+    height: 55%;
+    aspect-ratio: 1;
+    color: var(--concert-text);
+    opacity: 0.34;
+    transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.concert-spot__glyph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor; /* the SVG is used as a stencil, painted in the poster cream */
+    -webkit-mask: var(--glyph) center / contain no-repeat;
+    mask: var(--glyph) center / contain no-repeat;
+}
+.concert-spot__icon--maps     { --glyph: url('/assets/icons/google-maps-svg.svg'); --brand: #EA4335; }
+.concert-spot__icon--facebook { --glyph: url('/assets/icons/facebook-svg.svg');    --brand: #1877F2; }
+.concert-spot:hover .concert-spot__icon { opacity: 0.75; }
+.concert-spot .concert-spot__icon:hover,
+.concert-spot .concert-spot__icon:focus-visible {
+    color: var(--brand); /* brand colour on hover */
+    opacity: 1;
+    transform: scale(1.1);
+}
+.concert-spot__icon:focus-visible {
     outline: 1px solid var(--concert-accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+@media (hover: none) {
+    .concert-spot__icon { opacity: 0.85; }
 }
 
 @media (max-width: 450px) {

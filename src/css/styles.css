@@ -263,6 +263,9 @@ svg:hover {
 .footer.on-light svg:hover {
     filter: none; /* the svg:hover invert would turn evergreen pink */
 }
+.footer.on-light .ui-icon:hover {
+    color: var(--main-lyrica); /* light cards: evergreen -> warm bronze (dark cards go white -> cream) */
+}
 
 @media (max-width: 450px) {
     .header {

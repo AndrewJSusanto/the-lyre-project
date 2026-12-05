@@ -2,11 +2,13 @@ import { initSingers } from './singers.js';
 import { renderConcert } from './concert.js';
 import { initHeaderTone } from './header-tone.js';
 import { initCardSnap } from './card-snap.js';
+import { initFooterCue } from './footer-cue.js';
 
 renderConcert();
 initSingers();
 initHeaderTone(); // after renderConcert, which may add or remove a card
 initCardSnap();
+initFooterCue();
 
 
 // Autoplay onClick event to pause/play background video (click anywhere on landing)
@@ -86,6 +88,7 @@ function populateGallery() {
     img.alt = `Gallery image ${idx+1}`;
     img.className = "gallery-img";
     img.loading = "lazy";
+    img.decoding = "async";
 
     img.onerror = () => console.warn(`Image not found: ${url}`);
 

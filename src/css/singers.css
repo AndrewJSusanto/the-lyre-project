@@ -2,20 +2,33 @@
    Desktop/tablet: face bubbles + spotlight. Phone (<= 450px): Embla carousel. */
 
 .singers {
-    background-color: var(--neutral-lily-half);
+    background-color: var(--neutral-parchment);
 }
 #singers-heading {
     font-weight: 400;
     letter-spacing: 0.2rem;
-    color: var(--main-finest);
+    color: #8A5A28; /* deep gold: the lighter --main-finest is too faint on parchment */
     margin-top: 15%;
 }
+/* watermark crest: the evergreen image is used only for its shape and painted rose taupe */
 #singers-stamp-wrapper {
-    opacity: 0.1;
+    opacity: 0.6;
     position: fixed;
     left: 0%;
     max-width: 35%;
     overflow: hidden;
+}
+#singers-stamp {
+    visibility: hidden; /* still sizes the wrapper */
+}
+#singers-stamp-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #C1A69C; /* rose taupe, tone-on-tone with the rosy linen background */
+    /* top-left so it lands exactly where the (hidden) image sits in the taller wrapper */
+    -webkit-mask: url('/assets/logos/TLP-stamplogo-evergreen.png') left top / contain no-repeat;
+    mask: url('/assets/logos/TLP-stamplogo-evergreen.png') left top / contain no-repeat;
 }
 
 
@@ -123,6 +136,41 @@
     line-height: 1.55;
 }
 .roster__bio a { color: inherit; }
+
+/* new this season (members.js `isNew`): gold sparkle top-right of the name, twinkling
+   like the footer sparkles but never fully disappearing */
+.is-new {
+    position: relative;
+}
+.is-new::after {
+    content: "✦" / "";          /* decorative: screen readers skip it */
+    position: absolute;
+    top: -0.45em;
+    right: -0.95em;
+    font-size: 0.75em;
+    font-style: normal;
+    line-height: 1;
+    color: var(--main-finest);
+    pointer-events: none;
+    animation: new-sparkle 2.4s ease-in-out var(--twinkle-delay, 0s) infinite both;
+}
+/* in the spotlight the sparkle sits on the same line, right after the name */
+.roster__name.is-new::after {
+    position: relative;
+    top: -0.1em;
+    right: auto;
+    display: inline-block;
+    margin-left: 0.4em;
+    font-size: 0.55em;
+    vertical-align: middle;
+}
+@keyframes new-sparkle {
+    0%, 100% { transform: scale(0.6) rotate(0deg);  opacity: 0.35; }
+    50%      { transform: scale(1.1) rotate(45deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .is-new::after { animation: none; }
+}
 
 /* logo shown until a singer's headshot is added */
 img.is-placeholder {

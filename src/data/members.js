@@ -3,7 +3,8 @@
  * Desktop bubbles: `pinned` first, then alphabetical.
  *
  * id, name, part, photo (in /assets/headshots/, ~700×1050 JPG), bio (HTML allowed)
- * optional: label (bubble name, default first name), pinned, brightness (e.g. 1.25), active: false
+ * optional: label (bubble name, default first name), pinned, brightness (e.g. 1.25), active: false,
+ *           isNew (gold sparkle by their name, for this season's new members)
  */
 
 export const members = [
@@ -21,7 +22,7 @@ export const members = [
     name: "Anthony Nootebos",
     part: "Bass",
     photo: "Anthony.jpg",
-    brightness: 1.25,
+    brightness: 1.4,
     bio: "Anthony holds a BA in Music and is a triple threat of TLP; a composer, arranger, and a singer. As a member of our ensemble, he is our second bass (as well as emergency tenor) and the only one who doesn't wear glasses.",
   },
   {
@@ -59,6 +60,7 @@ export const members = [
   },
   {
     id: "megan-l",
+    isNew: true,
     name: "Megan Littlejohn",
     label: "Megan L.",
     part: "Soprano",
@@ -83,20 +85,23 @@ export const members = [
   },
   {
     id: "andrew",
+    isNew: true,
     name: "Andrew Susanto",
     part: "Tenor",
     photo: "Andrew.jpg",
-    bio: "Jack of some trades, master of a couple of them; Andrew has been singing for as long as he can remember, and has joined The Lyre Project this Christmas season as a versatile tenor. As a current Masters student in Computer Science, he handles our website and takes responsibility for any bugs present 🙁! He enjoys rock climbing, chess, and making bad jokes in his free time.",
+    bio: "Jack of some trades, master of a couple of them; Andrew has been singing for as long as he can remember, and has joined The Lyre Project this Christmas season as one of two new tenors. As a current Masters student in Computer Science, he handles our website and takes responsibility for any bugs present 🙁! He enjoys rock climbing, chess, and making bad jokes in his free time.",
   },
   {
     id: "martin",
+    isNew: true,
     name: "Martin Joo",
-    part: "Bass",
+    part: "Bass/Baritone",
     photo: "Martin.jpg",
-    bio: "Martin is an established baritone and bass voice in the Vancouver choral scene. Having sung in ensembles such as the Vancouver Youth Choir, Nabi, and Intertidal, he's emerging this season as a treasured addition to TLP. While he's busy studying to become a doctor, Martin spends his free time collecting hobbies like the Infinity Stones, with special interests in languages, astronomy, and math.",
+    bio: "Martin is an established bass and baritone voice in the Vancouver choral scene. Having sung in ensembles such as the Vancouver Youth Choir, Nabi, and Intertidal, he's emerging this season as a treasured addition to TLP. Aside from TFT, Martin spends his free time collecting hobbies like the Infinity Stones, with special interests in languages, astronomy, and math.",
   },
   {
     id: "benedict",
+    isNew: true,
     name: "Benedict Uy",
     part: "Tenor",
     photo: "Benedict.jpg",
@@ -104,9 +109,11 @@ export const members = [
   },
   {
     id: "audrem",
+    isNew: true,
     name: "Audrem Galura",
-    part: "Soprano",
+    part: "Alto",
     photo: "Audrem.jpg",
+    brightness: 0.75,
     bio: "Audrem brings a warm tone that rounds out the alto section for TLP. When she's not working full-time in inclusive education, or part-time as a baker, she can be found reading literary fiction or playing her guitar.",
   },
 ];

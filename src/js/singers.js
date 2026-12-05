@@ -22,6 +22,13 @@ export function initSingers() {
 
 const bubbleName = (m) => m.label || m.name.split(' ')[0];
 
+// gold sparkle beside a new member's name (singers.css). Each gets its own delay so they
+// don't all twinkle together.
+function markNew(node, m, i) {
+  node.classList.toggle('is-new', Boolean(m.isNew));
+  if (m.isNew) node.style.setProperty('--twinkle-delay', `${(i * 0.37) % 2.4}s`);
+}
+
 function setPhoto(img, m) {
   img.classList.remove('is-placeholder');
   img.style.filter = m.brightness ? `brightness(${m.brightness})` : '';
@@ -83,27 +90,29 @@ function renderRoster(root, list) {
   const spotlight = el('div', 'roster__spotlight'); // not <article>: Pico styles those as cards
   spotlight.setAttribute('aria-live', 'polite');
   spotlight.innerHTML = `
-    <img class="roster__photo shadow" alt="">
+    <img class="roster__photo shadow" alt="" decoding="async">
     <div class="roster__text">
       <h2 class="roster__name ibm-serif text-green"></h2>
       <p class="roster__part ibm-serif text-green"></p>
       <p class="roster__bio figtree-sub text-green"></p>
     </div>`;
 
-  const buttons = displayOrder(list).map((m) => {
+  const buttons = displayOrder(list).map((m, i) => {
     const btn = el('button', 'roster__face');
     btn.type = 'button';
     btn.dataset.id = m.id;
     btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('aria-label', `${m.name}, ${m.part}`);
+    btn.setAttribute('aria-label', `${m.name}, ${m.part}${m.isNew ? ', new this season' : ''}`);
 
     const img = el('img');
     img.alt = '';
     img.loading = 'lazy';
+    img.decoding = 'async';
     setPhoto(img, m);
 
     const label = el('span', 'roster__face-name figtree-sub text-green');
     label.textContent = bubbleName(m);
+    markNew(label, m, i);
 
     btn.append(img, label);
     return btn;
@@ -120,7 +129,9 @@ function renderRoster(root, list) {
     const photo = spotlight.querySelector('.roster__photo');
     photo.alt = m.name;
     setPhoto(photo, m);
-    spotlight.querySelector('.roster__name').textContent = m.name;
+    const name = spotlight.querySelector('.roster__name');
+    name.textContent = m.name;
+    markNew(name, m, 0);
     spotlight.querySelector('.roster__part').textContent = m.part;
     spotlight.querySelector('.roster__bio').innerHTML = m.bio; // HTML allowed for links
 
@@ -159,6 +170,7 @@ function renderSlides(container, list) {
     const img = el('img', 'shadow');
     img.alt = `${m.name}, ${m.part}`;
     img.loading = i === 0 ? 'eager' : 'lazy';
+    img.decoding = 'async';
     setPhoto(img, m);
 
     const text = el('div', 'desc slide-text');
@@ -167,6 +179,7 @@ function renderSlides(container, list) {
       <div class="desc-part ibm-serif text-green" style="font-style: italic;"></div>
       <div class="desc-desc figtree-sub text-green"></div>`;
     text.querySelector('.desc-name').textContent = m.name;
+    markNew(text.querySelector('.desc-name'), m, i);
     text.querySelector('.desc-part').textContent = m.part;
     text.querySelector('.desc-desc').innerHTML = m.bio; // HTML allowed for links
 

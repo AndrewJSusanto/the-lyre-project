@@ -1,9 +1,12 @@
-// Soft snap: when scrolling stops near a card's top edge, glide onto it.
-// It only snaps in the direction the visitor was scrolling (onto a card they're approaching or
-// just overshot), never back to where they started, and any input cancels a glide in progress.
-const SNAP_RANGE = 0.1; // fraction of screen height
-const DURATION = 700;   // ms
-const SETTLE_MS = 150;  // fallback for browsers without `scrollend`
+// Smooth page movement:
+//  - Soft snap: when scrolling stops near a card's top edge, glide onto it. It only snaps in the
+//    direction the visitor was scrolling, never back to where they started.
+//  - In-page links (header menu, "In Concert Now", etc.): a slower glide than the browser's.
+// Any input (wheel, touch, pointer, key) cancels a glide in progress.
+const SNAP_RANGE = 0.1;  // fraction of screen height
+const DURATION = 700;    // ms, soft snap
+const LINK_MS = { base: 550, perCard: 350, max: 2000 }; // in-page links: longer jumps take longer
+const SETTLE_MS = 150;   // fallback for browsers without `scrollend`
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -21,7 +24,7 @@ export function initCardSnap() {
     gliding = false;
   };
 
-  const glideTo = (target) => {
+  const glideTo = (target, duration = DURATION) => {
     if (reduceMotion.matches) {
       window.scrollTo({ top: target, behavior: 'instant' });
       return;
@@ -36,7 +39,7 @@ export function initCardSnap() {
       if (!gliding) return;
       // something else moved the page (scrollbar drag, keyboard, etc.): let it win
       if (Math.abs(window.scrollY - expectedY) > 2) { gliding = false; return; }
-      const t = Math.min((now - t0) / DURATION, 1);
+      const t = Math.min((now - t0) / duration, 1);
       expectedY = Math.round(start + distance * ease(t));
       // 'instant' so `scroll-behavior: smooth` doesn't fight each frame
       window.scrollTo({ top: expectedY, behavior: 'instant' });
@@ -82,6 +85,27 @@ export function initCardSnap() {
 
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) =>
     window.addEventListener(type, stopGlide, { passive: true }));
+
+  // in-page links glide instead of using the browser's (fast) smooth scroll.
+  // Capture phase, so it also catches links that stop their click from bubbling.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest?.('a[href^="#"]');
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = decodeURIComponent(link.getAttribute('href').slice(1));
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const target = Math.min(Math.max(el.getBoundingClientRect().top + window.scrollY, 0), maxY);
+    const cards = Math.abs(target - window.scrollY) / window.innerHeight;
+    stopGlide();
+    gestureStart = null;
+    glideTo(target, Math.min(LINK_MS.base + LINK_MS.perCard * cards, LINK_MS.max));
+    history.pushState(null, '', `#${id}`);
+    // mouse/touch clicks: drop focus so the link doesn't keep Pico's focus box
+    // (keyboard activation has detail 0 and keeps focus for tabbing)
+    if (e.detail > 0) link.blur();
+  }, true);
 
   if ('onscrollend' in window) {
     window.addEventListener('scrollend', settle);

@@ -1,6 +1,7 @@
 # Local notes / scratch
 *.txt
 plans.txt
+TODO.md
 
 # Upload tooling + staging images (local only)
 tools/cli/

@@ -18,15 +18,29 @@ export function initCardSnap() {
   let lastY = window.scrollY;
   let gestureStart = null;  // where the visitor's current scroll began
 
+  // While gliding, turn off the page's `scroll-behavior: smooth` so each frame lands exactly
+  // (otherwise the browser would smooth every step). Uses scrollTo(x, y) rather than
+  // { behavior: 'instant' }, which older iPhone Safari rejects.
+  const root = document.documentElement;
+  const setSmooth = (on) => { root.style.scrollBehavior = on ? '' : 'auto'; };
+  const jumpTo = (y) => window.scrollTo(0, y);
+
+  const endGlide = () => {
+    gliding = false;
+    setSmooth(true);
+  };
+
   const stopGlide = () => {
     if (!gliding) return;
     cancelAnimationFrame(frame);
-    gliding = false;
+    endGlide();
   };
 
   const glideTo = (target, duration = DURATION) => {
     if (reduceMotion.matches) {
-      window.scrollTo({ top: target, behavior: 'instant' });
+      setSmooth(false);
+      jumpTo(target);
+      setSmooth(true);
       return;
     }
     const start = window.scrollY;
@@ -34,17 +48,17 @@ export function initCardSnap() {
     const t0 = performance.now();
     gliding = true;
     expectedY = start;
+    setSmooth(false);
 
     const step = (now) => {
       if (!gliding) return;
       // something else moved the page (scrollbar drag, keyboard, etc.): let it win
-      if (Math.abs(window.scrollY - expectedY) > 2) { gliding = false; return; }
+      if (Math.abs(window.scrollY - expectedY) > 2) { endGlide(); return; }
       const t = Math.min((now - t0) / duration, 1);
       expectedY = Math.round(start + distance * ease(t));
-      // 'instant' so `scroll-behavior: smooth` doesn't fight each frame
-      window.scrollTo({ top: expectedY, behavior: 'instant' });
+      jumpTo(expectedY);
       if (t < 1) frame = requestAnimationFrame(step);
-      else gliding = false;
+      else endGlide();
     };
     frame = requestAnimationFrame(step);
   };

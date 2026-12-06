@@ -1,5 +1,4 @@
-// When the visitor reaches the last card, add .at-end to the footer so its social icons
-// play a short gold wave and a sparkle appears beside them (styles.css, "footer cue").
+// Footer animation when reaching final card / bumping bottom scroll barrier
 export function initFooterCue() {
   const footer = document.querySelector('.footer');
   const last = [...document.querySelectorAll('body > main')].pop();

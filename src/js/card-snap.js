@@ -1,8 +1,6 @@
 // Smooth page movement:
 //  - Soft snap: when scrolling stops near a card's top edge, glide onto it. It only snaps in the
 //    direction the visitor was scrolling, never back to where they started.
-//  - In-page links (header menu, "In Concert Now", etc.): a slower glide than the browser's.
-// Any input (wheel, touch, pointer, key) cancels a glide in progress.
 const SNAP_RANGE = 0.1;  // fraction of screen height
 const DURATION = 700;    // ms, soft snap
 const LINK_MS = { base: 550, perCard: 350, max: 2000 }; // in-page links: longer jumps take longer

@@ -433,14 +433,17 @@ svg:hover {
     background: var(--main-evergreen-half);
 }
 #crest {
-    width: 55%;
-    height: 55%;
+    display: block;
+    width: 48%;
+    margin-inline: auto;
 }
 /* only the crest is in the layout, so it's centred on its own; the play button and concert
-   link hang below it */
+   link hang below it. Full width so #crest's % is of the screen, not the SVG's small
+   natural size. */
 .landing-crest {
     position: relative;
     top: -5vh; /* sit slightly above the centre line */
+    width: 100%;
 }
 .landing-extras {
     position: absolute;

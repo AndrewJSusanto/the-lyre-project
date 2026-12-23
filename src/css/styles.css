@@ -615,6 +615,56 @@ svg:hover {
     line-height: 1.1;
     margin-bottom: 0.75rem;
 }
+/* latest album under the caption: Spotify player, then the cover beside the YouTube Music link.
+   px sizes: this site's rem scales with the screen and comes out far too big/small here */
+.projects-album {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "player player"
+        "cover link";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 14px;
+    margin-top: 28px;
+}
+.album-cover {
+    grid-area: cover;
+    width: clamp(56px, 5vw, 80px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.projects-album iframe {
+    grid-area: player;
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 12px;
+}
+.album-link {
+    grid-area: link;
+    justify-self: start;
+    display: inline-flex;
+    color: var(--neutral-lily);
+    opacity: 0.8;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+.album-link svg {
+    display: block;
+    width: clamp(30px, 2.4vw, 38px);
+    height: auto;
+}
+.album-link svg:hover {
+    filter: none; /* opt out of the global svg:hover invert */
+}
+.album-link:hover,
+.album-link:focus-visible {
+    opacity: 1;
+    color: #FF0033; /* YouTube Music red */
+}
 .projects-videos {
     display: flex;
     flex-direction: column;
@@ -643,11 +693,30 @@ svg:hover {
     .projects-wrapper .about-us-heading {
         font-size: 4.25rem;
     }
+    /* Spotify's 80px mini player (it shows the cover itself) so the card fits one screen */
+    .projects-album {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "player"
+            "link";
+        margin-top: 16px;
+        row-gap: 10px;
+    }
+    .projects-album iframe {
+        height: 80px;
+    }
+    .album-cover {
+        display: none;
+    }
+    .album-link svg {
+        width: 32px;
+    }
     .projects-videos {
         transform: none;
+        align-items: center;
     }
     .projects-videos .video-container {
-        width: 100%;
+        width: 88%;
     }
 }
 
